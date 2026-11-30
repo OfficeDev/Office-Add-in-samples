@@ -155,7 +155,7 @@ Run the command that matches the configuration you started.
 
 ## Key parts of the sample
 
-### Open a dialog from either runtime
+### Open a dialog from either the task pane or the ribbon button
 
 When you select a task-pane button or function command, [dialog-service.ts](src/dialog/dialog-service.ts) opens the same number picker with [`displayDialogAsync`](https://learn.microsoft.com/javascript/api/office/office.ui#office-office-ui-displaydialogasync-member(1)). The initial page is resolved relative to the parent page, so it remains on the same origin even when deployed under a subpath.
 
