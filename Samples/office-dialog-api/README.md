@@ -102,9 +102,11 @@ Remove any sideloaded add-in only installation from Outlook, then follow [Start 
    npm start -- --app excel
    ```
 
-   Replace `excel` with `outlook`, `powerpoint`, or `word` as needed. The `--` separator passes `--app` and its value to the Office debugging tool. This selects the application to open; it doesn't restrict which supported hosts can use the sideloaded add-in. Outlook on Mac requires the add-in only manifest described in [Start Outlook with the add-in only manifest](#start-outlook-with-the-add-in-only-manifest).
+   Replace `excel` with `outlook`, `powerpoint`, or `word` as needed. The `--` separator passes `--app` and its value to the Office debugging tool. This selects the application to open; it doesn't restrict which supported hosts can use the sideloaded add-in.
 
    To test in Office on the web, run the applicable command to sideload the add-in in your preferred desktop application. Once sideloaded, the add-in also appears on the web client.
+  
+   > **Note**: Outlook on Mac requires the add-in only manifest described in [Start Outlook with the add-in only manifest](#start-outlook-with-the-add-in-only-manifest).
 
 ### Start Outlook with the add-in only manifest
 

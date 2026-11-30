@@ -7,9 +7,6 @@
     "directory": "Samples/office-dialog-api"
   },
   "license": "MIT",
-  "engines": {
-    "node": ">=22.18.0"
-  },
   "config": {
     "app_to_debug": "word",
     "app_type_to_debug": "desktop",
