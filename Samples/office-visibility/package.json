@@ -65,7 +65,9 @@
     "axios": ">=1.18.0",
     "adm-zip": ">=0.6.0",
     "websocket-driver": ">=0.7.5",
-    "@hono/node-server": ">=2.0.5"
+    "@hono/node-server": ">=2.0.5",
+    "minimatch@7 - 10": "^11.0.1",
+    "glob@13": "^14.0.6"
   },
   "prettier": "office-addin-prettier-config",
   "browserslist": [

@@ -35,5 +35,12 @@
     "webpack": "^5.105.0",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.2.4"
+  },
+  "overrides": {
+    "minimatch@7 - 10": "^11.0.1",
+    "glob@13": "^14.0.6",
+    "adm-zip": "^0.6.1",
+    "uuid@8 - 10": "^11.1.1",
+    "@azure/msal-node@5 - 6": "^7.1.0"
   }
 }
