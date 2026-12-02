@@ -65,7 +65,7 @@ For manifest support, see [Client and platform support](https://learn.microsoft.
 1. From the task pane, select **Load example Markdown**. This changes only the task pane text box.
 1. Select **Replace the entire document body when converting to Word**, then select **Convert Markdown to Word**.
 
-   The example produces headings, three separate lists, a four-row table, a code block, and formatted text. The numbered list starts at 3. The nested bullet items have one level of indentation. Existing body content is replaced; headers and footers aren't reset. Save a copy first. Each successful import clears the replacement confirmation.
+   The example produces headings, three separate lists, a four-row table, a code block, and formatted text. The numbered list starts at "3". The nested bullet items have one level of indentation. Existing body content is replaced; headers and footers aren't reset. Save a copy first. Each successful import clears the replacement confirmation.
 
 1. Edit a heading, a list item, and a table cell in Word.
 1. Select **Export Word to Markdown**. The text box contains Markdown reflecting those edits. The Word document remains unchanged.

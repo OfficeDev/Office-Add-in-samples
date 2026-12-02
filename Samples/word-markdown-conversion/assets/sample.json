@@ -7,7 +7,7 @@
     "shortDescription": "Convert Markdown into editable Word content, then export the document body to Markdown.",
     "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-markdown-conversion",
     "longDescription": [
-      "Use the Word Paragraph, Table, List, and Range APIs to convert Markdown headings, emphasis, links, code, nested lists, and tables into editable document content. Export supported body content to Markdown without changing the Word document."
+      "Use the Word APIs to convert Markdown headings, emphasis, links, code, nested lists, and tables into editable document content. Export supported body content to Markdown without changing the Word document."
     ],
     "creationDateTime": "2026-11-30",
     "updateDateTime": "2026-11-30",
