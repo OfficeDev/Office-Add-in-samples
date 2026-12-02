@@ -24,6 +24,17 @@
     "marked": "^18.3.0",
     "turndown": "^7.2.5"
   },
+  "overrides": {
+    "@microsoft/m365agentstoolkit-cli": {
+      "@azure/msal-node": "^7.1.0"
+    },
+    "@microsoft/teamsfx-core": {
+      "glob": "^14.0.6"
+    },
+    "glob": {
+      "minimatch": "^11.0.8"
+    }
+  },
   "devDependencies": {
     "@babel/core": "^7.29.13",
     "@babel/preset-typescript": "^7.29.7",
