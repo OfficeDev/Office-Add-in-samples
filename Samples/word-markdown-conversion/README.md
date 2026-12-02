@@ -29,8 +29,6 @@ The bundled example uses sample project notes. Conversion runs locally in the ad
 
 ## Applies to
 
-This sample uses **WordApi 1.3** and a **unified manifest for Microsoft 365**.
-
 - Word on Windows, Version 2501 (Build 18407.20002) or later, connected to a Microsoft 365 subscription
 - Word on Mac, Version 16.103 (25101427) or later
 - Word on the web
@@ -130,7 +128,6 @@ Version | Date | Comments
 ## Additional resources
 
 - [Word add-ins overview](https://learn.microsoft.com/office/dev/add-ins/word/word-add-ins-programming-overview)
-- [WordApi 1.3 requirement set](https://learn.microsoft.com/javascript/api/requirement-sets/word/word-api-1-3-requirement-set)
 - [Unified manifest for Microsoft 365](https://learn.microsoft.com/office/dev/add-ins/develop/unified-manifest-overview)
 
 ## Questions and feedback
