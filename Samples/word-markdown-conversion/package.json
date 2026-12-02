@@ -1,0 +1,43 @@
+{
+  "name": "word-markdown-conversion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OfficeDev/Office-Add-in-samples.git"
+  },
+  "license": "MIT",
+  "config": {
+    "dev_server_port": 3000
+  },
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev-server": "webpack serve --mode development",
+    "start": "office-addin-debugging start manifest.json desktop --app word",
+    "start:web": "office-addin-debugging start manifest.json web --app word",
+    "stop": "office-addin-debugging stop manifest.json",
+    "validate": "office-addin-manifest validate manifest.json"
+  },
+  "dependencies": {
+    "entities": "^9.0.0",
+    "marked": "^18.3.0",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.29.13",
+    "@babel/preset-typescript": "^7.29.7",
+    "@types/office-js": "^1.0.618",
+    "@types/turndown": "^5.0.6",
+    "babel-loader": "^10.1.1",
+    "copy-webpack-plugin": "^14.0.0",
+    "html-loader": "^5.1.0",
+    "html-webpack-plugin": "^5.6.8",
+    "office-addin-debugging": "^7.0.1",
+    "office-addin-dev-certs": "^3.0.1",
+    "office-addin-manifest": "^3.0.1",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
+  }
+}

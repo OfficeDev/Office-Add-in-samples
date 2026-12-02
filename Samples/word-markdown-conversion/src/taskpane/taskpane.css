@@ -1,0 +1,84 @@
+/* Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. */
+body {
+  margin: 0;
+  color: #242424;
+  background: #fff;
+  font: 14px/1.5 "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 640px;
+  margin: auto;
+  padding: 16px;
+}
+
+h1 {
+  color: #185abd;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+fieldset {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+}
+
+button,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+}
+
+button {
+  border: 1px solid #185abd;
+  border-radius: 3px;
+  color: #185abd;
+  background: #fff;
+  cursor: pointer;
+}
+
+button:hover:enabled {
+  background: #edf3fc;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+textarea {
+  resize: vertical;
+  font-family: Consolas, monospace;
+}
+
+:focus-visible {
+  outline: 2px solid #185abd;
+  outline-offset: 2px;
+}
+
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+#status {
+  padding: 8px;
+  background: #edf3fc;
+  overflow-wrap: anywhere;
+}
+
+#status[data-error="true"] {
+  background: #fde7e9;
+  color: #a4262c;
+}
+
+#supported {
+  margin: 0;
+  font-size: 12px;
+}
