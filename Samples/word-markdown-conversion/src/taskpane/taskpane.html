@@ -1,0 +1,33 @@
+<!-- Copyright (c) Microsoft Corporation. All rights reserved. Licensed under the MIT License. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Word Markdown converter</title>
+    <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
+    <link rel="stylesheet" href="./taskpane.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Word Markdown converter</h1>
+      <p>Turn Markdown into editable Word content, then export your edits.</p>
+      <p id="status" role="status" aria-live="polite">Open this task pane in Word to begin.</p>
+      <fieldset id="controls" disabled>
+        <legend>Markdown conversion</legend>
+        <button id="load-example" type="button">Load example Markdown</button>
+        <label for="markdown">Markdown</label>
+        <textarea id="markdown" rows="16" spellcheck="false" aria-describedby="supported"></textarea>
+        <p id="supported">Supports headings, emphasis, links, code, simple nested lists, and rectangular tables.</p>
+        <label class="confirmation">
+          <input id="confirm-replace" type="checkbox" />
+          Replace the entire document body when converting to Word.
+        </label>
+        <button id="to-word" type="button">Convert Markdown to Word</button>
+        <button id="to-markdown" type="button">Export Word to Markdown</button>
+        <button id="download" type="button">Download Markdown</button>
+      </fieldset>
+      <p>Export updates the text box without changing the Word document. Save a copy before importing.</p>
+    </main>
+  </body>
+</html>
