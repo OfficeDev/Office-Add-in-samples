@@ -155,7 +155,7 @@
         {
           "events": [
             {
-              "type": "onDocumentOpened",
+              "type": "documentOpened",
               "actionId": "changeHeader"
             }
           ]
