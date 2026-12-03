@@ -35,7 +35,7 @@ For a list of supported hosts, see [NAA supported accounts and hosts](https://le
 ## Prerequisites
 
 - Office connected to a Microsoft 365 subscription (including Office on the web).
-- [Node.js](https://nodejs.org/) (latest recommended version).
+- [Node.js](https://nodejs.org/) (latest LTS release).
 - [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) version 8 or greater.
 
 ## Build and run the solution
@@ -80,6 +80,8 @@ Copy all files from the **manifest-configurations/unified** subfolder to the sam
 ### To switch back to the Add-in only manifest
 
 If you want to switch back to the add-in only manifest, copy the files in the **manifest-configurations/add-in-only** subfolder to the sample's root folder. We recommend that you delete the **manifest.json** file from the root folder.
+
+After switching manifest types, run `npm ci` in the sample's root folder to install the dependencies from the copied lockfile. All three configurations use MSAL.js 4.x (LTS) and the same Office Add-in tooling versions and security overrides.
 
 ## Run the sample
 
