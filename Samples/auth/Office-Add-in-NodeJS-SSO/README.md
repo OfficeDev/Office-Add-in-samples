@@ -143,7 +143,6 @@ Always follow security best practices in the [Microsoft identity platform docume
 ## Questions and feedback
 
 - Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-- We'd love to get your feedback about this sample. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 - For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Join the Microsoft 365 Developer Program
@@ -182,6 +181,7 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 | 2.2 | July 7, 2022 | Fixed middle-tier token handling and MSAL fallback approach to be consistent with Microsoft identity platform guidance. |
 | 2.3 | February 16, 2023 | Refactored code to simplify. |
 | 2.4 | January 21, 2026 | Security reviewed. Updated as legacy content as MSAL SSO via nested app authentication is preferred. |
+| 2.5 | September 10, 2026 | Updated the Office.js CDN URL. |
 
 **Note**: The index.pug file contains an image URL that tracks diagnostic data for this sample add-in. Please remove the image tag if you reuse this sample in your own code project.
 

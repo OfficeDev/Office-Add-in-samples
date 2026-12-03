@@ -129,6 +129,7 @@ Version  | Date | Comments
 2.2 | June 15, 2021 | Updated NuGet packages and adjust code for breaking changes.
 3.0 | November 7, 2022 | Updated to use ASP.NET Core. Removed fallback dialog approach.
 3.1 | January 26, 2026 | Updated to reflect this is legacy code. No longer a walkthrough.
+3.2 | September 10, 2026 | Updated the Office.js CDN URL.
 
 ## Security note
 
@@ -137,7 +138,6 @@ The sample sends a hardcoded query parameter on the URL for the Microsoft Graph 
 ## Questions and feedback
 
 - Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-- We'd love to get your feedback about this sample. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 - For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Join the Microsoft 365 Developer Program

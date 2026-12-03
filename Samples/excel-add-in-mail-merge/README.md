@@ -183,8 +183,6 @@ Once you understand the sample, make it your own! All the information about Offi
 
 Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
 
-Want to learn more about new features and best practices for the Office platform? [Join the Microsoft Office Add-ins community call](https://learn.microsoft.com/office/dev/add-ins/overview/office-add-ins-community-call).
-
 ## Copyright
 
 Copyright (c) 2024 Microsoft Corporation. All rights reserved.
@@ -200,7 +198,8 @@ Use Excel and Microsoft Graph to implement a bulk email add-in | Microsoft
 
 Version  | Date | Comments
 ---------| -----| --------
-1.0  | November 11th, 2024 | Initial release
-2.0  | August 22nd, 2026 | Converted to unified manifest for Microsoft 365
+1.0  | November 11, 2024 | Initial release.
+2.0  | August 22, 2026 | Converted to unified manifest for Microsoft 365.
+2.1 | September 10, 2026 | Updated the Office.js CDN URL.
 
 <img src="https://pnptelemetry.azurewebsites.net/pnp-officeaddins/samples/excel-add-in-mail-merge" />

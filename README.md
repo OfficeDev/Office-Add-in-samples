@@ -39,9 +39,9 @@ The following samples are the completed versions of various tutorials for Office
 
 | Name           | Description  |
 | -------------- | ------------ |
-| [Create a Blazor WebAssembly Excel add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/blazor-add-in/excel-blazor-add-in) | Uses .NET Blazor technologies to build an Excel add-in. |
-| [Create a Blazor WebAssembly Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/blazor-add-in/word-blazor-add-in) | Uses .NET Blazor technologies to build a Word add-in. |
-| [Create a Blazor WebAssembly Outlook add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/blazor-add-in/outlook-blazor-add-in) | Uses .NET Blazor technologies to build an Outlook add-in. |
+| [Create a Blazor WebAssembly Excel add-in](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/blazor-add-in/Blazor.Excel.AddIn) | Uses .NET Blazor technologies to build an Excel add-in. |
+| [Create a Blazor WebAssembly PowerPoint add-in](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/blazor-add-in/Blazor.PowerPoint.AddIn) | Uses .NET Blazor technologies to build a PowerPoint add-in. |
+| [Create a Blazor WebAssembly Word add-in](https://github.com/OfficeDev/Office-Add-in-samples/blob/main/Samples/blazor-add-in/Blazor.Word.AddIn) | Uses .NET Blazor technologies to build a Word add-in. |
 
 ## Authentication, authorization, and single sign-on (SSO)
 
@@ -63,6 +63,7 @@ The following samples show how to access and work with a user's Microsoft Graph 
 
 | Name           | Description  |
 | -------------- | ------------ |
+| [Open dialogs in Office Add-ins](Samples/office-dialog-api) | Shows how to open pop-up and iframe dialogs from a task pane or ribbon command, return a number, and handle dialog errors in Word, Excel, PowerPoint, and Outlook. |
 | [Save custom settings in your Office Add-in](Samples/office-add-in-save-custom-settings) | Shows how to save custom settings inside an Office Add-in. The add-in stores data as key/value pairs, using the JavaScript API for Office property bag, browser cookies, web storage (localStorage and sessionStorage), or by storing the data in a hidden div in the document. |
 | [Use keyboard shortcuts for Office Add-in actions](Samples/office-keyboard-shortcuts) | Shows how to create custom keyboard shortcuts to invoke certain actions for your Office Add-in. |
 | [Define KeyTips for the ribbon controls of an Office Add-in](Samples/office-keytips) | Shows how to define KeyTips for ribbon controls of an Office Add-in. |
@@ -72,8 +73,8 @@ The following samples show how to access and work with a user's Microsoft Graph 
 
 | Name           | Description  |
 | -------------- | ------------ |
-| [Encrypt attachments, process meeting request attendees, and react to appointment date/time changes using Outlook event-based activation](Samples/outlook-encrypt-attachments) | Shows how to use event-based activation to encrypt attachments when added by the user. Also shows event handling for recipients changed in a meeting request, and changes to the start or end date or time in a meeting request. |
-| [Identify and tag external recipients using Outlook event-based activation](Samples/outlook-tag-external) | Uses event-based activation to run an Outlook add-in when the user changes recipients while composing a message. The add-in also uses the appendOnSendAsync API to add a disclaimer.|
+| [Manage attachments and meeting details while composing in Outlook with event-based activation](Samples/outlook-encrypt-attachments) | Shows how to use event-based activation to encrypt attachments when added by the user. Also shows event handling for recipients changed in a meeting request, and changes to the start or end date or time in a meeting request. |
+| [Identify and tag external recipients using Outlook event-based activation](Samples/outlook-tag-external) | Uses event-based activation to update the subject and display a sender notification when the user adds external recipients while composing a message.|
 | [Set your signature using Outlook event-based activation](Samples/outlook-set-signature) | Uses event-based activation to run an Outlook add-in when the user creates a new message or appointment.|
 | [Verify the color categories of a message or appointment before it's sent using Smart Alerts](Samples/outlook-check-item-categories/) | Uses Outlook Smart Alerts to verify that required color categories are applied to a new message or appointment before it's sent.|
 | [Verify the sensitivity label of a message](Samples/outlook-verify-sensitivity-label/) | Uses the sensitivity label API in an event-based add-in to verify and apply the **Highly Confidential** sensitivity label to applicable outgoing messages. |
@@ -90,6 +91,7 @@ The following samples show how to access and work with a user's Microsoft Graph 
 | [Open in Teams](Samples/excel-open-in-teams) | Creates a new Excel spreadsheet in Microsoft Teams containing data you define.|
 | [Insert an external Excel file and populate it with JSON data](Samples/excel-insert-file)  | Insert an existing template from an external Excel file into the currently open Excel file. Then retrieve data from a JSON web service and populate the template for the customer. |
 | [Mail merge with an Excel add-in](Samples/excel-add-in-mail-merge) | Shows how to create an Excel add-in that uses Microsoft Graph and Excel data to send bulk emails. |
+| [Import and visualize sales data in Excel](Samples/excel-track-sales) | Shows how to import demo sales data filtered by product and date range into an Excel table, customize table styles and column visibility, and create and customize charts using the Excel JavaScript API. |
 | [Create custom contextual tabs on the ribbon](Samples/office-contextual-tabs) | This sample shows how to create a custom contextual tab on the ribbon in the Office UI. The sample creates a table, and when the user moves the focus inside the table, the custom tab is displayed. When the user moves outside the table, the custom tab is hidden. |
 | [Custom function sample using web worker](Excel-custom-functions/web-worker) | Shows how to use web workers in custom functions to prevent blocking the UI of your Office Add-in. |
 | [Use storage techniques to access data from an Office Add-in when offline](Samples/Excel.OfflineStorageAddin) | Demonstrates how you can implement localStorage to enable limited functionality for your Office Add-in when a user experiences lost connection. |
@@ -98,6 +100,7 @@ The following samples show how to access and work with a user's Microsoft Graph 
 | [Excel content add-in with data visualization](Samples/excel-content-data-visualization) | Create an Excel content add-in that includes data visualization. |
 | [Synchronous custom function sample (preview)](Samples/excel-custom-functions-sync) | A synchronous custom function that reads a cell value in tandem with Excel's calculation process using `@supportSync.` This feature is in public preview. |
 | [Skill for Copilot in Excel (preview)](Samples/excel-copilot-skill) | Create a custom skill for Copilot in Excel that uses the Excel-specific APIs in the Office JavaScript library to find and chart table rows which embody an accelerating growth trend. This feature is in public preview. |
+| [Skill for custom functions (preview)](Excel-custom-functions\CopilotExtensions\custom-functions-skill) | Create a custom skill for Copilot in Excel that inserts custom functions into cells in a table to compare purchasing quotes. This feature is in public preview. |
 
 ## Word
 
@@ -108,6 +111,8 @@ The following samples show how to access and work with a user's Microsoft Graph 
 | [Import a Word document template with a Word add-in](Samples/word-import-template)| Shows how to import templates in a Word document.|
 | [Load and write Open XML in your Word add-in](Samples/word-add-in-load-and-write-open-xml) | Shows how to add a variety of rich content types to a Word document using the **setSelectedDataAsync** method with **ooxml** coercion type.|
 | [Manage citations with your Word add-in](Samples/word-citation-management)| Shows how to manage citations in a Word document.|
+| [Assemble a Statement of Work in Word](Samples/word-document-assembly) | Shows how to assemble a Statement of Work using reusable OOXML content, customer content controls, a bundled project-costs document, and a configurable project team table. |
+| [Convert between Word and Markdown](Samples/word-markdown-conversion) | Convert Markdown into editable Word headings, lists, tables, and formatted ranges, then export the document body to Markdown. |
 
 ## Shared JavaScript runtime
 
@@ -134,7 +139,6 @@ To learn more about Office Add-ins, see the [Office Add-ins documentation](https
 ## Questions and feedback
 
 * Did you experience any problems with a sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-* We'd love to get your feedback about the samples. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 * For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Join the Microsoft 365 Developer Program

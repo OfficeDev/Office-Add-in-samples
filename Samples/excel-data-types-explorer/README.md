@@ -53,8 +53,9 @@ Create and explore data types in Excel workbooks | Microsoft
 
 Version  | Date | Comments
 ---------| -----| --------
-1.0 | 9-7-2022 | Initial release
-1.1 | 10-12-2022 | Promote from Preview to GA
+1.0 | September 7, 2022 | Initial release.
+1.1 | October 12, 2022 | Promoted from Preview to GA.
+1.2 | September 10, 2026 | Updated the Office.js CDN URL.
 
 ----------
 
@@ -77,7 +78,6 @@ An unmaintained version of this data types explorer tool is also available as an
 ## Questions and feedback
 
 - Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-- We'd love to get your feedback about this sample. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 - For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Copyright

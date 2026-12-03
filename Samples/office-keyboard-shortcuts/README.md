@@ -76,11 +76,12 @@ Keyboard shortcuts can be used to achieve any action within the add-in runtime.
 
 | Version | Date | Comments |
 | ------- | ---- | -------- |
-| 1.0 | 11-5-2020 | Initial release |
-| 1.1 | May 11, 2021 | Removed yo office and modified to be GitHub hosted |
-| 2.0 | September 27, 2024 | Added support for Word |
-| 2.1 | December 5, 2024 | Updated keyboard shortcuts |
-| 3.0 | May 26, 2026 | Added support for PowerPoint |
+| 1.0 | November 5, 2020 | Initial release. |
+| 1.1 | May 11, 2021 | Removed yo office and modified to be GitHub hosted. |
+| 2.0 | September 27, 2024 | Added support for Word. |
+| 2.1 | December 5, 2024 | Updated keyboard shortcuts. |
+| 3.0 | May 26, 2026 | Added support for PowerPoint. |
+| 3.1 | September 10, 2026 | Updated the Office.js CDN URL. |
 
 ## Disclaimer
 
@@ -170,7 +171,6 @@ To learn more about each component, see [Add custom keyboard shortcuts to your O
 ## Questions and feedback
 
 - Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-- We'd love to get your feedback about this sample. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 - For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Copyright

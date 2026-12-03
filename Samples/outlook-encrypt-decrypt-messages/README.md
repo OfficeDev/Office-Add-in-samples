@@ -107,7 +107,6 @@ Once decryption is complete, the message body and attachments are shown and the 
 ## Questions and feedback
 
 - Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-- We'd love to get your feedback about this sample. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 - For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Solution
@@ -120,9 +119,10 @@ Once decryption is complete, the message body and attachments are shown and the 
 
 | Version | Date | Comments |
 | ----- | ----- | ----- |
-| 1.0 | January 27, 2026 | Initial release |
-| 1.1 | May 26, 2026 | Update the event name |
-| 1.2 | June 23, 2026 | Updated to Mailbox requirement set 1.16 |
+| 1.0 | January 27, 2026 | Initial release. |
+| 1.1 | May 26, 2026 | Updated the event name. |
+| 1.2 | June 23, 2026 | Updated to Mailbox requirement set 1.16. |
+| 1.3 | September 10, 2026 | Updated the Office.js CDN URL. |
 
 ## Copyright
 

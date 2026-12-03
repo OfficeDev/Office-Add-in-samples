@@ -114,7 +114,6 @@ Once the add-in is loaded in Outlook, perform the following steps.
 ## Questions and feedback
 
 - Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-- We'd love to get your feedback about this sample. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 - For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Copyright
@@ -133,6 +132,7 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 
 | Version | Date | Comments |
 | ----- | ----- | ----- |
-| 1.0 | May 21, 2026 | Modernize archived sample |
+| 1.0 | May 21, 2026 | Modernized archived sample. |
+| 1.1 | September 10, 2026 | Updated the Office.js CDN URL. |
 
 <img src="https://pnptelemetry.azurewebsites.net/pnp-officeaddins/samples/outlook-actionable-message" />

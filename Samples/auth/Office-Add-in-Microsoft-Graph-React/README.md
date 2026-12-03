@@ -74,6 +74,7 @@ Version  | Date | Comments
 1.0  | August 29th, 2019| Initial release
 1.1  | January 14th, 2021| Changed system for creating and installing the SSL certificates for HTTPS.
 1.2  | April 4th, 2024 | Updated to MSAL 3.7.1. Refactored code.
+1.3 | September 10, 2026 | Updated the Office.js CDN URL.
 
 ----------
 
@@ -127,7 +128,6 @@ Version  | Date | Comments
 ## Questions and feedback
 
 * Did you experience any problems with the sample? [Create an issue](https://github.com/OfficeDev/Office-Add-in-samples/issues/new/choose) and we'll help you out.
-* We'd love to get your feedback about this sample. Go to our [Office samples survey](https://aka.ms/OfficeSamplesSurvey) to give feedback and suggest improvements.
 * For general questions about developing Office Add-ins, go to [Microsoft Q&A](https://learn.microsoft.com/answers/topics/office-js-dev.html) using the office-js-dev tag.
 
 ## Additional resources
