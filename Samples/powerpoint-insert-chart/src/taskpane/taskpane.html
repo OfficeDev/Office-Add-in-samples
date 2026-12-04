@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OneDrive charts</title>
+    <link rel="stylesheet" href="taskpane.css" />
+    <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Insert a OneDrive chart</h1>
+      <p>Find an Excel workbook in your OneDrive for Business, then preview and insert a chart.</p>
+      <p>The inserted chart is a static image. It isn't editable chart data or linked to the workbook.</p>
+      <button id="find-workbooks" type="button" disabled>Find workbooks</button>
+      <fieldset id="picker" disabled>
+        <legend>Choose a chart</legend>
+        <label for="workbooks">Workbook</label>
+        <select id="workbooks">
+          <option value="">Select a workbook</option>
+        </select>
+        <label for="charts">Chart</label>
+        <select id="charts">
+          <option value="">Select a chart</option>
+        </select>
+      </fieldset>
+      <figure id="preview" hidden>
+        <img id="chart-image" alt="" />
+        <figcaption id="chart-caption"></figcaption>
+      </figure>
+      <button id="insert-chart" type="button" disabled>Insert chart image</button>
+      <p id="status" role="status" aria-live="polite">Initializing PowerPoint...</p>
+      <p id="error" role="alert" hidden></p>
+    </main>
+  </body>
+</html>

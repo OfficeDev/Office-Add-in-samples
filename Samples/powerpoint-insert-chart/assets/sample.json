@@ -1,0 +1,47 @@
+[
+  {
+    "name": "powerpoint-insert-chart",
+    "reponame": "office-add-in-samples",
+    "source": "officedev",
+    "title": "Insert Excel chart images from OneDrive into PowerPoint",
+    "shortDescription": "Preview Excel charts from OneDrive for Business and insert a static chart image into PowerPoint.",
+    "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart",
+    "longDescription": [
+      "Use MSAL.js nested app authentication and Microsoft Graph to discover Excel workbooks in OneDrive for Business, list charts across worksheets, and retrieve a selected chart image. Insert the image into the selected PowerPoint slide with Office.js, without a backend or client secret."
+    ],
+    "creationDateTime": "2016-12-02",
+    "updateDateTime": "2026-12-02",
+    "products": ["Office", "PowerPoint", "OneDrive", "Microsoft Graph"],
+    "metadata": [{ "key": "CLIENT-SIDE-DEV", "value": "TypeScript" }],
+    "thumbnails": [],
+    "authors": [
+      {
+        "gitHubAccount": "microsoft",
+        "pictureUrl": "https://github.com/microsoft.png",
+        "name": "Microsoft"
+      }
+    ],
+    "references": [
+      {
+        "name": "Authorize to Microsoft Graph from an Office Add-in",
+        "description": "Learn how to authorize an Office Add-in to access Microsoft Graph.",
+        "url": "https://learn.microsoft.com/office/dev/add-ins/develop/authorize-to-microsoft-graph-without-sso"
+      },
+      {
+        "name": "Enable nested app authentication",
+        "description": "Configure MSAL.js NAA to acquire delegated Graph access tokens in an Office Add-in.",
+        "url": "https://learn.microsoft.com/office/dev/add-ins/develop/enable-nested-app-authentication-in-your-add-in"
+      },
+      {
+        "name": "Work with Excel in Microsoft Graph",
+        "description": "Access cloud-hosted workbook data with the Microsoft Graph Excel APIs.",
+        "url": "https://learn.microsoft.com/graph/api/resources/excel"
+      },
+      {
+        "name": "Get a chart image",
+        "description": "Retrieve the selected chart as a Base64-encoded image.",
+        "url": "https://learn.microsoft.com/graph/api/chart-image"
+      }
+    ]
+  }
+]
