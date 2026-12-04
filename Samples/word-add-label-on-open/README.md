@@ -90,9 +90,9 @@ You must install the add-in in the Microsoft 365 Admin Portal. It can't be sidel
 
 ### Install the unified manifest version
 
-1. When using the unified manifest, the unit of installation is an app package (zip) file that contains the ""manifest.json** and the two icon files specified in the "icons" property of the manifest. You have two choices.
+1. When using the unified manifest, the unit of installation is an app package (zip) file that contains the **manifest.json** and the two icon files specified in the "icons" property of the manifest. You have two choices.
 
-    - An appPackage.zip file is in the root of the sample.
+    - Use the **appPackage.zip** file in the root of the sample.
     - Use any zip utility to create an app package zip file that contains the **manifest.json** and the two icon files specified in the "icons" property of the manifest. The icon files must have the same relative path in the zip file as specified in the manifest. Since the path of the two image files is **assets/icon-192.png** and **assets/icon-32.png**, you must include an **assets** folder with the two files in the zip package.
 
 1. Sign in as an admin to your Microsoft 365 tenancy.
