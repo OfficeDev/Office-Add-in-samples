@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  font: 14px/1.5 "Segoe UI", sans-serif;
+  color: #242424;
+  background: #fff;
+}
+
+main {
+  padding: 20px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+fieldset {
+  margin: 20px 0;
+  padding: 12px;
+  border: 1px solid #767676;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+select,
+button {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  font: inherit;
+}
+
+select {
+  width: 100%;
+}
+
+button {
+  border: 1px solid #767676;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid #005a9e;
+  outline-offset: 2px;
+}
+
+figure {
+  margin: 16px 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+#error {
+  color: #a4262c;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  #error {
+    color: CanvasText;
+  }
+}

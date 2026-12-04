@@ -102,6 +102,12 @@ The following samples show how to access and work with a user's Microsoft Graph 
 | [Skill for Copilot in Excel (preview)](Samples/excel-copilot-skill) | Create a custom skill for Copilot in Excel that uses the Excel-specific APIs in the Office JavaScript library to find and chart table rows which embody an accelerating growth trend. This feature is in public preview. |
 | [Skill for custom functions (preview)](Excel-custom-functions\CopilotExtensions\custom-functions-skill) | Create a custom skill for Copilot in Excel that inserts custom functions into cells in a table to compare purchasing quotes. This feature is in public preview. |
 
+## PowerPoint
+
+| Name           | Description  |
+| -------------- | ------------ |
+| [Insert Excel chart images from OneDrive into PowerPoint](Samples/powerpoint-insert-chart) | Uses nested app authentication and Microsoft Graph to find Excel workbooks in OneDrive for Business, preview their charts, and insert a static chart image into the selected PowerPoint slide. |
+
 ## Word
 
 | Name           | Description  |

@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.31/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.31",
+  "id": "c7b06856-04c4-432e-9bed-15d68540ec1a",
+  "version": "1.0.0",
+  "name": {
+    "short": "OneDrive charts",
+    "full": "Insert Excel chart images from OneDrive into PowerPoint"
+  },
+  "description": {
+    "short": "Find Excel charts in OneDrive and insert a chart image into PowerPoint.",
+    "full": "Find Excel workbooks in OneDrive for Business, preview their charts through Microsoft Graph, and insert a static chart image into the selected PowerPoint slide."
+  },
+  "developer": {
+    "name": "Microsoft",
+    "websiteUrl": "https://github.com/OfficeDev/Office-Add-in-samples",
+    "privacyUrl": "https://privacy.microsoft.com/privacystatement",
+    "termsOfUseUrl": "https://www.microsoft.com/legal/terms-of-use"
+  },
+  "icons": {
+    "outline": "assets/outline.png",
+    "color": "assets/color.png"
+  },
+  "accentColor": "#D24726",
+  "localizationInfo": {
+    "defaultLanguageTag": "en-us"
+  },
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "Document.ReadWrite.User",
+          "type": "Delegated"
+        }
+      ]
+    }
+  },
+  "validDomains": ["localhost"],
+  "extensions": [
+    {
+      "requirements": {
+        "scopes": ["presentation"],
+        "capabilities": [
+          { "name": "ImageCoercion", "minVersion": "1.1" }
+        ]
+      },
+      "runtimes": [
+        {
+          "requirements": {
+            "capabilities": [
+              { "name": "AddinCommands", "minVersion": "1.1" }
+            ],
+            "formFactors": ["desktop"]
+          },
+          "id": "OneDriveCharts.Runtime",
+          "type": "general",
+          "code": {
+            "page": "https://localhost:3000/taskpane.html"
+          },
+          "lifetime": "short",
+          "actions": [
+            {
+              "id": "OneDriveCharts.ShowTaskpane",
+              "type": "openPage",
+              "view": "OneDriveCharts.Taskpane"
+            }
+          ]
+        }
+      ],
+      "ribbons": [
+        {
+          "requirements": {
+            "formFactors": ["desktop"]
+          },
+          "contexts": ["default"],
+          "tabs": [
+            {
+              "builtInTabId": "TabInsert",
+              "groups": [
+                {
+                  "id": "OneDriveCharts.Group",
+                  "label": "OneDrive charts",
+                  "icons": [
+                    { "size": 16, "url": "https://localhost:3000/assets/icon-16.png" },
+                    { "size": 32, "url": "https://localhost:3000/assets/icon-32.png" },
+                    { "size": 80, "url": "https://localhost:3000/assets/icon-80.png" }
+                  ],
+                  "controls": [
+                    {
+                      "id": "OneDriveCharts.Open",
+                      "type": "button",
+                      "label": "Pick a chart",
+                      "icons": [
+                        { "size": 16, "url": "https://localhost:3000/assets/icon-16.png" },
+                        { "size": 32, "url": "https://localhost:3000/assets/icon-32.png" },
+                        { "size": 80, "url": "https://localhost:3000/assets/icon-80.png" }
+                      ],
+                      "supertip": {
+                        "title": "Pick a chart",
+                        "description": "Preview an Excel chart from OneDrive for Business and insert it as an image."
+                      },
+                      "actionId": "OneDriveCharts.ShowTaskpane"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "getStartedMessages": [
+        {
+          "requirements": {
+            "scopes": ["presentation"],
+            "formFactors": ["desktop"]
+          },
+          "title": "Insert a OneDrive chart",
+          "description": "On the Insert tab, select Pick a chart to browse your Excel workbooks.",
+          "learnMoreUrl": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart"
+        }
+      ]
+    }
+  ]
+}
