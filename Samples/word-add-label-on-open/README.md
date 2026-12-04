@@ -66,7 +66,7 @@ For more information, see [Deploy and publish Office Add-ins in the Microsoft 36
 | 1.0 | 06-30-2025 | Initial release |
 | 1.1 | 09-1-2026 | Applied bug fixes. |
 | 1.2 | 09-10-2026 | Updated the Office.js CDN URL. |
-| 1.3 | 12-04-2026 | Converted the project to the unified manifest for Microsoft 365 |
+| 1.3 | 12-04-2026 | Converted the project to the unified manifest for Microsoft 365. |
 
 ## Choose a manifest type
 
@@ -90,7 +90,7 @@ You must install the add-in in the Microsoft 365 Admin Portal. It can't be sidel
 
 ### Install the unified manifest version
 
-1. Using any zip utility, create an app package zip file that contains the manifest.json and the two icon files specified in the "icons" property of the manifest. The icon files must have the same relative path in the zip file as specified in the manifest. Since the path of the two image files is assets/icon-192.png and assets/icon-32.png, then you must include an assets folder with the two files in the zip package. 
+1. Using any zip utility, create an app package zip file that contains the ""manifest.json** and the two icon files specified in the "icons" property of the manifest. The icon files must have the same relative path in the zip file as specified in the manifest. Since the path of the two image files is assets/icon-192.png and assets/icon-32.png, then you must include an assets folder with the two files in the zip package. 
 1. Sign in as an admin to your Microsoft 365 tenancy.
 1. In the admin portal, expand the **Settings** section in the navigation pane then select **Integrated apps**.
 1. On the **Integrated apps** page, choose the **Upload custom apps** action.
@@ -132,7 +132,7 @@ After you have installed the add-in, you can test it in Word on the web right aw
 
 It may take up to 24 hours for your Word on Windows or Mac client to synchronize with app catalog in your Microsoft 365 tenant. 
 
-1. In either Word on the web or Word on Windows, try opening both new and existing Word documents. If the add-in has propagated to the platform, headers should automatically be added when the document opens, and there should be a **My Add-in** button in an **Event-activated add-in** group on the **Home** tab of the ribbon. If these things don't happen, propagation to the platform has not completed. Close Word and try again in a while.
+1. In either Word on Windows or on Mac, try opening both new and existing Word documents. If the add-in has propagated to the platform, headers should automatically be added when the document opens, and there should be a **My Add-in** button in an **Event-activated add-in** group on the **Home** tab of the ribbon. If these things don't happen, propagation to the platform has not completed. Close Word and try again in a while.
 1. Select the **My add-ins** button to open the task pane.
 1. Select any of the links on the task pane to add or change the header.
 
@@ -188,6 +188,7 @@ The long wait for propagation after installation (or uninstallation) is only nee
 
 ## Related content
 
+- [Add headers when a document opens](https://learn.microsoft.com/office/dev/add-ins/word/add-headers-on-document-open)
 - [Activate add-ins with events](https://learn.microsoft.com/office/dev/add-ins/develop/event-based-activation)
 - [Debug event-based or spam-reporting add-ins](https://learn.microsoft.com/office/dev/add-ins/testing/debug-autolaunch)
 - [Office Add-ins with the unified app manifest for Microsoft 365](https://learn.microsoft.com/office/dev/add-ins/develop/unified-manifest-overview)

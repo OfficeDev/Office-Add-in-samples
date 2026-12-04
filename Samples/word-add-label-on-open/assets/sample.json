@@ -10,7 +10,7 @@
         "Shows how to create a Word add-in that uses the OnDocumentOpen event to add a label to a document when it is opened."
       ],
       "creationDateTime": "2024-11-11",
-      "updateDateTime": "2026-08-22",
+      "updateDateTime": "2026-12-04",
       "products": [
         "Office",
         "Word"
@@ -31,6 +31,16 @@
         }
       ],
       "references": [
+        {
+          "name": "Add headers when a document opens",
+          "description": "Learn how to develop a Word add-in that implements event-based activation to add headers when a document is opened.",
+          "url": "https://learn.microsoft.com/office/dev/add-ins/word/add-headers-on-document-open"
+        },
+        {
+          "name": "Activate add-ins with events",
+          "description": "Learn how to develop an Office Add-in that implements event-based activation.",
+          "url": "https://learn.microsoft.com/office/dev/add-ins/develop/event-based-activation"
+        }
       ]
     }
   ]
