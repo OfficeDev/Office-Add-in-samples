@@ -30,6 +30,7 @@ const STATE_KEY = "mdq_excel_state_v1";
 let currentIndex = 0;
 let answered = false;
 let practiceMode = false;
+let renderedDayKey = "";
 
 function todayKey() {
   const now = new Date();
@@ -66,6 +67,7 @@ function setStatus(text) {
 function renderQuestion() {
   const item = QUESTIONS[currentIndex];
   answered = false;
+   renderedDayKey = practiceMode ? "" : todayKey();
   document.getElementById("modeLabel").textContent = practiceMode ? "Practice question" : "Today's question";
   document.getElementById("questionText").textContent = item.q;
   const feedback = document.getElementById("feedback");
@@ -85,7 +87,16 @@ function renderQuestion() {
   renderStats();
 }
 
+function refreshDailyIfExpired() {
+   if (practiceMode || !renderedDayKey || renderedDayKey === todayKey()) return false;
+   currentIndex = dailyIndex();
+     renderQuestion();
+   setStatus("A new daily question is ready.");
+   return true;
+}
+
 function choose(i) {
+   if (refreshDailyIfExpired()) return;
   if (answered) return;
   answered = true;
   const item = QUESTIONS[currentIndex];
@@ -122,6 +133,7 @@ function choose(i) {
 }
 
 async function insertQuestion() {
+   refreshDailyIfExpired();
   const item = QUESTIONS[currentIndex];
   try {
     await Excel.run(async function (context) {
