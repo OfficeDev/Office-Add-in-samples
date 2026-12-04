@@ -7,7 +7,7 @@
     "shortDescription": "Preview Excel charts from OneDrive for Business and insert a static chart image into PowerPoint.",
     "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/powerpoint-insert-chart",
     "longDescription": [
-      "Use MSAL.js nested app authentication and Microsoft Graph v1.0 to discover Excel workbooks in OneDrive for Business, list charts across worksheets, and retrieve a selected chart image. Insert the image into the selected PowerPoint slide with Office.js, without a backend or client secret."
+      "Use MSAL.js nested app authentication and Microsoft Graph to discover Excel workbooks in OneDrive for Business, list charts across worksheets, and retrieve a selected chart image. Insert the image into the selected PowerPoint slide with Office.js, without a backend or client secret."
     ],
     "creationDateTime": "2016-12-02",
     "updateDateTime": "2026-12-02",
@@ -35,12 +35,12 @@
       {
         "name": "Work with Excel in Microsoft Graph",
         "description": "Access cloud-hosted workbook data with the Microsoft Graph Excel APIs.",
-        "url": "https://learn.microsoft.com/graph/api/resources/excel?view=graph-rest-1.0"
+        "url": "https://learn.microsoft.com/graph/api/resources/excel"
       },
       {
         "name": "Get a chart image",
         "description": "Retrieve the selected chart as a Base64-encoded image.",
-        "url": "https://learn.microsoft.com/graph/api/chart-image?view=graph-rest-1.0"
+        "url": "https://learn.microsoft.com/graph/api/chart-image"
       }
     ]
   }

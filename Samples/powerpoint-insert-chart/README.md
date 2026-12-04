@@ -21,7 +21,7 @@ description: "Find Excel workbooks in OneDrive for Business, preview their chart
 
 Connect a PowerPoint task pane to OneDrive for Business with MSAL.js nested app authentication (NAA). Find an Excel workbook, choose a chart from any worksheet, preview it, and insert its image into the selected slide.
 
-- Use Microsoft Graph v1.0 to discover workbooks and retrieve worksheet charts.
+- Use Microsoft Graph to discover workbooks and retrieve worksheet charts.
 - Load an image only when the user selects a chart.
 - Insert the image with Office.js and report the insertion result.
 
@@ -41,7 +41,7 @@ The inserted chart is a static image, not an editable chart. It isn't linked to 
 - An `.xlsx` workbook containing at least one chart in your own OneDrive. Use the supplied [demo workbook](assets/chart-demo.xlsx) to get started.
 
 > [!NOTE]
-> The [chart-image endpoint](https://learn.microsoft.com/graph/api/chart-image?view=graph-rest-1.0) requires delegated `Files.ReadWrite` even though this sample only reads charts. Personal Microsoft accounts and application-only access aren't supported by that endpoint. The sample doesn't request `Files.Read.All` or `User.Read`.
+> The [chart-image endpoint](https://learn.microsoft.com/graph/api/chart-image) requires delegated `Files.ReadWrite` even though this sample only reads charts. Personal Microsoft accounts and application-only access aren't supported by that endpoint. The sample doesn't request `Files.Read.All` or `User.Read`.
 
 ## Configure the sample
 
@@ -54,11 +54,15 @@ Clone or download this repository. Then, follow the steps below to set up the sa
 1. From the **Supported account types** dropdown list, select **Multiple Entra ID tenants**, then select **Allow all tenants**. This supports work or school accounts across organizations.
 1. Register the application and copy its **Application (client) ID**.
 1. Under **Authentication**, add a **Single-page application** (SPA) platform with the redirect URI `brk-multihub://localhost:3000`. This registers the trusted NAA broker origin.
-1. Add `https://localhost:3000/taskpane.html` as an additional SPA redirect URI. This is required for PowerPoint on the web.
+1. Add `https://localhost:3000/auth.html` as an additional SPA redirect URI. This page hosts the MSAL response bridge for browser authentication, including the Office-dialog fallback.
 1. Under **API permissions**, add **Microsoft Graph > Delegated permissions > Files.ReadWrite**. Remove the default `User.Read` permission if it was added. Grant consent according to your tenant's policy.
 1. Open the sample's [src/config.ts](src/config.ts) and replace "YOUR_APPLICATION_CLIENT_ID" with your application ID. This is a public application identifier, not a secret. Don't create a client secret.
 
 For more information on how to configure NAA for your Office Add-in, see [Enable SSO with nested app authentication](https://learn.microsoft.com/office/dev/add-ins/develop/enable-nested-app-authentication-in-your-add-in).
+
+### Host the authentication pages
+
+The sample's development server hosts the authentication pages and bundles on the same origin as the task pane and sends `Cache-Control: no-store`. If you deploy the sample, keep these pages and bundles on the application's own origin, prevent caching of authentication responses, and don't add `Cross-Origin-Opener-Policy` headers to the response bridge. Preserve the popup relay's restrictive Content Security Policy.
 
 ### Prepare the workbook
 
@@ -105,21 +109,21 @@ For more information on how to configure NAA for your Office Add-in, see [Enable
 
 ### Connect to the signed-in user's OneDrive
 
-When the task pane opens, `Office.onReady` and runtime requirement checks establish that it is running in a supported PowerPoint client. [src/auth.ts](src/auth.ts) initializes MSAL.js with `createNestablePublicClientApplication`. A user action requests delegated `Files.ReadWrite` through `ssoSilent`; only an `InteractionRequiredAuthError` triggers `acquireTokenPopup`. Other errors are surfaced. The code also supplies the Office login hint when running on the web to identify the signed-in account.
+Selecting **Find workbooks** requests access to the user's OneDrive through MSAL.js and nested app authentication. [src/auth.ts](src/auth.ts) requests delegated `Files.ReadWrite`, reuses tokens when possible, and prompts for sign-in or consent when needed. If the sign-in popup can't open, the sample uses an Office dialog.
 
-MSAL manages authentication and tokens. The sample doesn't implement its own OAuth flow or persist tokens in a database. See [NAA configuration and token acquisition](https://learn.microsoft.com/office/dev/add-ins/develop/enable-nested-app-authentication-in-your-add-in).
+For authentication setup and implementation guidance, see [Enable SSO with nested app authentication](https://learn.microsoft.com/office/dev/add-ins/develop/enable-nested-app-authentication-in-your-add-in) and [Using MSAL Browser in your JavaScript applications](https://learn.microsoft.com/entra/msal/javascript/browser/about-msal-browser).
 
 ### Discover workbooks and their charts
 
-Selecting **Find workbooks** calls the Graph [drive-item search API](https://learn.microsoft.com/graph/api/driveitem-search?view=graph-rest-1.0). [src/graph.ts](src/graph.ts) follows `@odata.nextLink` pagination, filters results to local `.xlsx` files, and removes duplicates.
+Selecting **Find workbooks** calls the Graph [drive-item search API](https://learn.microsoft.com/graph/api/driveitem-search). [src/graph.ts](src/graph.ts) follows `@odata.nextLink` pagination, filters results to local `.xlsx` files, and removes duplicates.
 
-After the user chooses a workbook, the add-in [lists its worksheets](https://learn.microsoft.com/graph/api/workbook-list-worksheets?view=graph-rest-1.0) and [lists the charts](https://learn.microsoft.com/graph/api/worksheet-list-charts?view=graph-rest-1.0) on each worksheet. The picker includes worksheet names so charts with similar names can be distinguished. See [Working with Excel in Microsoft Graph](https://learn.microsoft.com/graph/api/resources/excel?view=graph-rest-1.0).
+After the user chooses a workbook, the add-in [lists its worksheets](https://learn.microsoft.com/graph/api/workbook-list-worksheets) and [lists the charts](https://learn.microsoft.com/graph/api/worksheet-list-charts) on each worksheet. The picker includes worksheet names so charts with similar names can be distinguished. See [Working with Excel in Microsoft Graph](https://learn.microsoft.com/graph/api/resources/excel).
 
 ### Preview and insert the selected chart
 
-Choosing a chart calls Graph's [chart-image API](https://learn.microsoft.com/graph/api/chart-image?view=graph-rest-1.0). The API returns a JSON object whose `value` is a Base64-encoded PNG. The task pane uses a data URL for the preview and enables insertion only after the image decodes successfully.
+Choosing a chart calls Graph's [chart-image API](https://learn.microsoft.com/graph/api/chart-image). The API returns a JSON object whose `value` is a Base64-encoded PNG. The task pane uses a data URL for the preview and enables insertion only after the image decodes successfully.
 
-[src/insert-chart.ts](src/insert-chart.ts) passes the raw Base64 value to [`Office.context.document.setSelectedDataAsync`](https://learn.microsoft.com/javascript/api/office/office.document?view=common-js#office-office-document-setselecteddataasync-member(1)) with `Office.CoercionType.Image`. Its completion callback determines whether insertion succeeded. Setting the width without a height preserves the image's aspect ratio. For a minimal insertion-only example, see the [Script Lab image snippet](https://github.com/OfficeDev/office-js-snippets/blob/main/samples/powerpoint/images/insert-image.yaml).
+[src/insert-chart.ts](src/insert-chart.ts) passes the raw Base64 value to [`Office.context.document.setSelectedDataAsync`](https://learn.microsoft.com/javascript/api/office/office.document#office-office-document-setselecteddataasync-member(1)) with `Office.CoercionType.Image`. Its completion callback determines whether insertion succeeded. Setting the width without a height preserves the image's aspect ratio. For a simple example of inserting an image into a slide, see the [Script Lab image snippet](https://github.com/OfficeDev/office-js-snippets/blob/main/samples/powerpoint/images/insert-image.yaml).
 
 ## Solution
 
@@ -137,6 +141,7 @@ Version | Date | Comments
 
 - [Enable single sign-on in an Office Add-in with nested app authentication](https://learn.microsoft.com/office/dev/add-ins/develop/enable-nested-app-authentication-in-your-add-in)
 - [Office Add-in with NAA sample](../auth/Office-Add-in-SSO-NAA)
+- [Using MSAL Browser in your JavaScript applications](https://learn.microsoft.com/entra/msal/javascript/browser/about-msal-browser)
 - [Authorize to Microsoft Graph from an Office Add-in](https://learn.microsoft.com/office/dev/add-ins/develop/authorize-to-microsoft-graph-without-sso)
 - [Microsoft Graph permissions reference](https://learn.microsoft.com/graph/permissions-reference)
 
