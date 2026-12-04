@@ -12,7 +12,7 @@ extensions:
   contentType: samples
   technologies:
     - Add-ins
-  createdDate: "11/25/2026 10:00:00 AM"
+  createdDate: "11/12/2026 10:00:00 AM"
 description: "Use the Excel JavaScript API and a Fluent UI task pane to import demo sales and customize tables and charts."
 ---
 
@@ -149,7 +149,7 @@ For a corresponding C# implementation, explore the archived [Tables and Charts V
 
 | Version | Date | Comments |
 | --- | --- | --- |
-| 1.0 | November 25, 2026 | Initial release. |
+| 1.0 | November 12, 2026 | Initial release. |
 | 1.1 | December 3, 2026 | Implemented the task pane with React and Fluent UI. |
 
 ## Additional resources

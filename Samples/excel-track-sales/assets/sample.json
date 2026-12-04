@@ -7,7 +7,7 @@
     "shortDescription": "Use the Excel JavaScript API and a Fluent UI task pane to import demo sales and customize tables and charts.",
     "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales",
     "longDescription": "Navigate Sales, Table, and Chart tabs in a React task pane, filter demo sales by product and inclusive dates, and customize native Excel tables and charts.",
-    "creationDateTime": "2026-11-25",
+    "creationDateTime": "2026-11-12",
     "updateDateTime": "2026-12-03",
     "products": ["Office", "Excel"],
     "metadata": [
