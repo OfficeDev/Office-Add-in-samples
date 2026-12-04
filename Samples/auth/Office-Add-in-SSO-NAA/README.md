@@ -35,7 +35,7 @@ For a list of supported hosts, see [NAA supported accounts and hosts](https://le
 ## Prerequisites
 
 - Office connected to a Microsoft 365 subscription (including Office on the web).
-- [Node.js](https://nodejs.org/) (latest recommended version).
+- [Node.js](https://nodejs.org/) (latest LTS release).
 - [npm](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm) version 8 or greater.
 
 ## Build and run the solution
@@ -43,20 +43,20 @@ For a list of supported hosts, see [NAA supported accounts and hosts](https://le
 ### Create an application registration
 
 1. Go to the [Azure portal - App registrations](https://go.microsoft.com/fwlink/?linkid=2083908) page to register your app.
-1. Sign in with the ***admin*** credentials to your Microsoft 365 tenancy. For example, **MyName@contoso.onmicrosoft.com**.
+1. Sign in with the ***admin*** credentials to your Microsoft 365 tenancy. For example, `MyName@contoso.onmicrosoft.com`.
 1. Select **New registration**. On the **Register an application** page, set the values as follows.
 
     - Set **Name** to `Office-Add-in-SSO-NAA`.
-    - Set **Supported account types** to **Accounts in any organizational directory (Any Microsoft Entra ID tenant - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)**.
+    - Set **Supported account types** to **Any Entra ID Tenant + Personal Microsoft accounts**.
     - In the **Redirect URI** section, ensure that **Single-page application (SPA)** is selected in the drop down and then set the URI to `brk-multihub://localhost:3000`.
     - Select **Register**.
 
 1. On the **Office-Add-in-SSO-NAA** page, copy and save the value for the **Application (client) ID**. You'll use it in the next section.
 1. Under **Manage** select **Authentication**.
-1. In the **Single-page application** pane, select **Add URI**.
-1. Enter the value `https://localhost:3000/auth.html` and select **Save**. This redirect handles the fallback scenario when browser auth is used from add-in.
-1. In the **Single-page application** pane, select **Add URI**.
-1. Enter the value `https://localhost:3000/dialog.html` and select **Save**. This redirect handles the fallback scenario when the Office dialog API is used.
+1. Select **Edit** next to the **Single-page application** platform type.
+1. In the **Edit Redirect URI** pane, enter `https://localhost:3000/auth.html`. This redirect handles the fallback scenario when browser auth is used from add-in.
+1. In another URI field, enter `https://localhost:3000/dialog.html`. This redirect handles the fallback scenario when the Office dialog API is used.
+1. Select **Configure** to save your changes.
 
 For more information on how to register your application, see [Register an application with the Microsoft Identity Platform](https://learn.microsoft.com/graph/auth-register-app-v2).
 
@@ -81,30 +81,31 @@ Copy all files from the **manifest-configurations/unified** subfolder to the sam
 
 If you want to switch back to the add-in only manifest, copy the files in the **manifest-configurations/add-in-only** subfolder to the sample's root folder. We recommend that you delete the **manifest.json** file from the root folder.
 
+After switching manifest types, run `npm ci` in the sample's root folder to install the dependencies from the copied lockfile. All three configurations use MSAL.js 4.x (LTS) and the same Office Add-in tooling versions and security overrides.
+
 ## Run the sample
 
 1. Run the following commands.
 
-`npm install`
-`npm run start`
+   ```bash
+   npm install
+   npm run start
+   ```
 
-This will start the web server and sideload the add-in to Word.
+   This will start the web server and sideload the add-in to Word.
 
-1. In Word, look for the **Show task pane** button and select it.
-1. When the task pane opens, there are two buttons: **Get user data** and **Get user files**.
-1. To see the signed in user's name and email, select **Get user data**.
-1. To insert the first 10 filenames from the signed in user's Microsoft OneDrive, select **Get user files**.
+   **Tip**: Although the add-in is sideloaded to Word by default, you can also sideload it to Excel or PowerPoint. To sideload the add-in to your preferred host, run `npm start -- --app host-name`, replacing `host-name` with `excel` or `powerpoint`. For example, run `npm start -- --app excel` to sideload the add-in to Excel.
 
-You'll be prompted to consent to the scopes the sample needs when you select the buttons.  
+1. In the Office host, select **Show task pane** from the ribbon.
+1. When the task pane opens, select an option.
+    - To see the signed in user's name and email, select **Get user data**.
+    - To insert the first 10 filenames from the signed in user's Microsoft OneDrive, select **Get user files**.
+
+    When prompted, consent to the scopes the sample needs to complete the tasks.
 
 ## Selecting hosts and debugging steps
 
-If you want to choose Excel or PowerPoint, modify the `start` command in the `package.json` file to match one of the following entries.
-
-- For Word: `"start": "office-addin-debugging start manifest.xml desktop --app excel",`
-- For PowerPoint: `"start": "office-addin-debugging start manifest.xml desktop --app powerpoint",`
-
-You can also debug the sample by opening the project in VS Code.
+To debug the sample, open the project in VS Code.
 
 1. Select the **Run and Debug** icon in the **Activity Bar** on the side of VS Code. You can also use the keyboard shortcut <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>.
 1. Select the launch configuration you want from the **Configuration dropdown** in the **Run and Debug** view. For example, **Word Desktop (Edge Chromium)**.

@@ -19,7 +19,7 @@ module.exports = async (env, options) => {
     entry: {
       polyfill: ["core-js/stable", "regenerator-runtime/runtime"],
       taskpane: ["./src/taskpane/taskpane.ts", "./src/taskpane/taskpane.html"],
-      dialog: ["./src/taskpane/fallback/fallbackauthdialog.ts"],
+      dialog: "./src/taskpane/fallback/fallbackauthdialog.ts",
     },
     output: {
       clean: true,
@@ -67,7 +67,7 @@ module.exports = async (env, options) => {
       new HtmlWebpackPlugin({
         filename: "dialog.html",
         template: "./src/taskpane/fallback/dialog.html",
-        chunks: ["dialog"],
+        chunks: ["polyfill", "dialog"],
       }),
       new CopyWebpackPlugin({
         patterns: [
