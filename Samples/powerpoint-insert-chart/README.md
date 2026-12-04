@@ -81,6 +81,8 @@ The sample's development server hosts the authentication pages and bundles on th
    npm install
    ```
 
+   The sample's `.npmrc` selects the public npm registry at `https://registry.npmjs.org/` instead of a machine-level Microsoft feed.
+
 1. Start the HTTPS development server and sideload the add-in.
 
    ```console
