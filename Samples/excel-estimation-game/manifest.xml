@@ -11,12 +11,11 @@
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Magnitudle Estimation Game" />
   <Description DefaultValue="One size and weight estimation question a day, playable in Excel, with one-click insert of the question and answer key into your sheet." />
-  <IconUrl DefaultValue="https://magnitudle.github.io/excel-addin/icon-64.png" />
-  <HighResolutionIconUrl DefaultValue="https://magnitudle.github.io/excel-addin/icon-128.png" />
-  <SupportUrl DefaultValue="https://www.magnitudle.net/contact-us" />
+  <IconUrl DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/assets/icon-80.png" />
+  <SupportUrl DefaultValue="https://learn.microsoft.com/office/dev/add-ins/overview/office-add-in-code-samples" />
   <AppDomains>
-    <AppDomain>https://magnitudle.github.io</AppDomain>
-    <AppDomain>https://www.magnitudle.net</AppDomain>
+    <AppDomain>https://officedev.github.io</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Workbook" />
@@ -27,7 +26,7 @@
     </Sets>
   </Requirements>
   <DefaultSettings>
-    <SourceLocation DefaultValue="https://magnitudle.github.io/excel-addin/taskpane.html" />
+    <SourceLocation DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/taskpane.html" />
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
 
@@ -69,13 +68,13 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16" DefaultValue="https://magnitudle.github.io/excel-addin/icon-16.png" />
-        <bt:Image id="Icon.32" DefaultValue="https://magnitudle.github.io/excel-addin/icon-32.png" />
-        <bt:Image id="Icon.80" DefaultValue="https://magnitudle.github.io/excel-addin/icon-80.png" />
+        <bt:Image id="Icon.16" DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/assets/icon-16.png" />
+        <bt:Image id="Icon.32" DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/assets/icon-32.png" />
+        <bt:Image id="Icon.80" DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/assets/icon-80.png" />
       </bt:Images>
       <bt:Urls>
-        <bt:Url id="Commands.Url" DefaultValue="https://magnitudle.github.io/excel-addin/commands.html" />
-        <bt:Url id="Taskpane.Url" DefaultValue="https://magnitudle.github.io/excel-addin/taskpane.html" />
+        <bt:Url id="Commands.Url" DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/commands.html" />
+        <bt:Url id="Taskpane.Url" DefaultValue="https://officedev.github.io/Office-Add-in-samples/Samples/excel-estimation-game/taskpane.html" />
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="Group.Label" DefaultValue="Magnitudle" />
