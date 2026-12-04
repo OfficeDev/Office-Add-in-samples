@@ -1,22 +1,18 @@
 [
   {
-    "name": "excel-sales-tracker",
+    "name": "excel-track-sales",
     "reponame": "OfficeDev",
     "source": "officedev",
     "title": "Import and visualize sales data in Excel",
-    "shortDescription": "Import bundled demo sales data into Excel tables and customize charts using the Excel JavaScript API.",
-    "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-sales-tracker",
-    "longDescription": "Filter sample sales records by product and an inclusive date range, create or refresh an Excel table and chart, and customize table styles, column visibility, chart types, and color themes.",
-    "creationDateTime": "2026-11-12",
-    "updateDateTime": "2026-11-12",
-    "products": [
-      "Office"
-    ],
+    "shortDescription": "Use the Excel JavaScript API and a Fluent UI task pane to import demo sales and customize tables and charts.",
+    "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-track-sales",
+    "longDescription": "Navigate Sales, Table, and Chart tabs in a React task pane, filter demo sales by product and inclusive dates, and customize native Excel tables and charts.",
+    "creationDateTime": "2026-11-25",
+    "updateDateTime": "2026-12-03",
+    "products": ["Office", "Excel"],
     "metadata": [
-      {
-        "key": "CLIENT-SIDE-DEV",
-        "value": "TypeScript"
-      }
+      { "key": "CLIENT-SIDE-DEV", "value": "TypeScript" },
+      { "key": "CLIENT-SIDE-DEV", "value": "React" }
     ],
     "thumbnails": [],
     "authors": [
@@ -28,29 +24,24 @@
     ],
     "references": [
       {
+        "name": "Use React to build an Excel task pane add-in",
+        "description": "Build an Excel task pane with React and the Excel JavaScript API.",
+        "url": "https://learn.microsoft.com/office/dev/add-ins/quickstarts/excel-quickstart-react"
+      },
+      {
+        "name": "Fluent UI React v9",
+        "description": "Explore Fluent UI React components, including TabList and Tab.",
+        "url": "https://react.fluentui.dev/"
+      },
+      {
         "name": "Create, read, and manage Excel tables with JavaScript",
-        "description": "Create, resize, and format tables using the Excel JavaScript API.",
+        "description": "Create, resize, and format Excel tables.",
         "url": "https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-tables"
       },
       {
         "name": "Create and customize Excel charts with JavaScript",
-        "description": "Create charts, configure series, and customize chart formatting.",
+        "description": "Configure native Excel charts and series.",
         "url": "https://learn.microsoft.com/office/dev/add-ins/excel/excel-add-ins-charts"
-      },
-      {
-        "name": "Using the application-specific API model",
-        "description": "Understand batching, property loading, and synchronization with Office.js.",
-        "url": "https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model"
-      },
-      {
-        "name": "Excel JavaScript API requirement sets",
-        "description": "Check Excel API availability across Office clients.",
-        "url": "https://learn.microsoft.com/javascript/api/requirement-sets/excel/excel-api-requirement-sets"
-      },
-      {
-        "name": "Excel JavaScript API reference",
-        "description": "Look up the Excel objects, methods, and properties demonstrated by the sample.",
-        "url": "https://learn.microsoft.com/javascript/api/excel"
       }
     ]
   }
