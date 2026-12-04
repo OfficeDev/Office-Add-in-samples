@@ -34,7 +34,7 @@ The question facts come from the Magnitudle open facts dataset, released under C
 - Excel on Mac
 - Excel on the web
 
-The sample requires **ExcelApi 1.2**. To check API availability across supported clients, see [Excel JavaScript API requirement sets](https://learn.microsoft.com/javascript/api/requirement-sets/excel/excel-api-requirement-sets).
+The sample requires **ExcelApi 1.7**. To check API availability across supported clients, see [Excel JavaScript API requirement sets](https://learn.microsoft.com/javascript/api/requirement-sets/excel/excel-api-requirement-sets).
 
 ## Prerequisites
 
