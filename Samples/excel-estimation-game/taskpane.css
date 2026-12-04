@@ -1,0 +1,80 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Segoe UI Web (West European)", -apple-system, sans-serif;
+  background: #f6f4fb;
+  color: #1f1b2e;
+}
+
+.pane { padding: 16px; max-width: 420px; margin: 0 auto; }
+
+.brand { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.brand-icon { width: 44px; height: 44px; border-radius: 10px; }
+.brand h1 { font-size: 17px; margin: 0; line-height: 1.25; }
+.tagline { margin: 2px 0 0; font-size: 12.5px; color: #5b5470; }
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e3ddf2;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(60, 40, 120, 0.08);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6c4bd8;
+}
+
+.card h2 { font-size: 18px; margin: 0 0 14px; line-height: 1.35; }
+
+.options { display: grid; gap: 8px; }
+
+.options button {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1.5px solid #cfc6ea;
+  border-radius: 8px;
+  background: #fbfaff;
+  cursor: pointer;
+  color: #1f1b2e;
+}
+
+.options button:hover:not(:disabled) { border-color: #6c4bd8; background: #f1ecfd; }
+.options button:disabled { cursor: default; opacity: 0.85; }
+.options button.correct { border-color: #1e8e4f; background: #e6f6ec; font-weight: 600; }
+.options button.wrong { border-color: #c93a3a; background: #fdeaea; }
+
+.feedback { margin: 14px 0 0; font-size: 14px; font-weight: 600; }
+.feedback.good { color: #1e8e4f; }
+.feedback.bad { color: #c93a3a; }
+.fact { margin: 6px 0 0; font-size: 13px; color: #44405c; line-height: 1.5; }
+.stats { margin: 14px 0 0; font-size: 12.5px; color: #5b5470; }
+
+.actions { display: grid; gap: 8px; margin-top: 16px; }
+
+.actions button {
+  padding: 10px 12px;
+  font-size: 13.5px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1.5px solid #6c4bd8;
+}
+
+.actions .primary { background: #6c4bd8; color: #ffffff; font-weight: 600; }
+.actions .primary:hover { background: #5a3cc4; }
+.actions .secondary { background: #ffffff; color: #4a32a8; }
+.actions .secondary:hover { background: #f1ecfd; }
+
+.status { min-height: 18px; margin: 10px 0 0; font-size: 12.5px; color: #44405c; }
+
+.about { margin-top: 18px; font-size: 13px; line-height: 1.55; color: #44405c; }
+.about h3 { font-size: 13px; margin: 0 0 6px; color: #1f1b2e; }
+.about p { margin: 0 0 8px; }
+.about a { color: #4a32a8; }

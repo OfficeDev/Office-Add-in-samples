@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Magnitudle Daily Question</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js" type="text/javascript"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <main class="pane">
+    <header class="brand">
+      <img src="icon-64.png" alt="" class="brand-icon" />
+      <div>
+        <h1>Magnitudle Daily Question</h1>
+        <p class="tagline">One estimation question a day, right inside Excel.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <p class="eyebrow" id="modeLabel">Today's question</p>
+      <h2 id="questionText">Loading the question...</h2>
+      <div id="options" class="options" role="group" aria-label="Answer options"></div>
+      <p id="feedback" class="feedback" hidden></p>
+      <p id="fact" class="fact" hidden></p>
+      <p class="stats" id="stats">Streak: 0 · Score: 0</p>
+    </section>
+
+    <section class="actions">
+      <button id="insertBtn" class="primary" type="button">Insert question into sheet</button>
+      <button id="insertSetBtn" class="secondary" type="button">Insert full practice set (16 questions)</button>
+      <button id="practiceBtn" class="secondary" type="button">Practice another question</button>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section class="about">
+      <h3>How it works</h3>
+      <p>Every day brings one size or weight question with four options. Pick an answer to see the verdict and a short fact. Use the insert buttons to drop the question, its options and the answer key into your sheet for lessons, quizzes or team warm-ups.</p>
+      <p>Your streak and score are stored only in this add-in on your device. Nothing is sent anywhere. The question facts are released under CC BY 4.0.</p>
+      <p>Play the full game free at <a href="https://www.magnitudle.net/" target="_blank" rel="noopener">magnitudle.net</a>.</p>
+    </section>
+  </main>
+  <script src="taskpane.js" type="text/javascript"></script>
+</body>
+</html>
