@@ -90,7 +90,11 @@ You must install the add-in in the Microsoft 365 Admin Portal. It can't be sidel
 
 ### Install the unified manifest version
 
-1. Using any zip utility, create an app package zip file that contains the ""manifest.json** and the two icon files specified in the "icons" property of the manifest. The icon files must have the same relative path in the zip file as specified in the manifest. Since the path of the two image files is assets/icon-192.png and assets/icon-32.png, then you must include an assets folder with the two files in the zip package. 
+1. When using the unified manifest, the unit of installation is an app package (zip) file that contains the ""manifest.json** and the two icon files specified in the "icons" property of the manifest. You have two choices.
+
+    - An appPackage.zip file is in the root of the sample.
+    - Use any zip utility to create an app package zip file that contains the **manifest.json** and the two icon files specified in the "icons" property of the manifest. The icon files must have the same relative path in the zip file as specified in the manifest. Since the path of the two image files is **assets/icon-192.png** and **assets/icon-32.png**, you must include an **assets** folder with the two files in the zip package.
+
 1. Sign in as an admin to your Microsoft 365 tenancy.
 1. In the admin portal, expand the **Settings** section in the navigation pane then select **Integrated apps**.
 1. On the **Integrated apps** page, choose the **Upload custom apps** action.
@@ -115,12 +119,16 @@ For more information about how to deploy an add-in, please refer to [Deploy and 
 
 After you have installed the add-in, you can test it in Word on the web right away. You many need to wait as much as 24 hours to test it on Word on Windows or Mac.
 
-### Test on the web
+The first few steps are the same for all platforms.
 
 1. Navigate to the **Office-Add-in-samples\Samples\word-add-label-on-open** folder in a command prompt, terminal, or bash shell.
 1. Run `npm install`.
 1. Run `npm run build:dev`. This will create a **\dist** folder and put the **commands.js** file there. The **webpack.config.js** file gives this folder the alias **public**, which is where the manifest has told Word to expect it.
 1. Run `npm run dev-server`. This launches the server. 
+
+### Test on the web
+
+1. If you haven't already, complete the steps in [Start the sample](#start-the-sample)
 1. In a browser, open Word in your Microsoft 365 tenant, and then open a blank document. A header should immediately be inserted specifying that the document has "Public" sensitivity. If this doesn't happen with the very first document, select the **File** tab in Word on the web and open another blank document.
 1. Select the **File** tab in Word on the web and open a document that already has content. A header should immediately be inserted specifying that the document has "Highly Confidential" sensitivity.
 1. Select the **My add-in** button on the **Event-based add-in activation** in the **Home** tab to open the task pane.
@@ -132,22 +140,16 @@ After you have installed the add-in, you can test it in Word on the web right aw
 
 It may take up to 24 hours for your Word on Windows or Mac client to synchronize with app catalog in your Microsoft 365 tenant. 
 
-1. In either Word on Windows or on Mac, try opening both new and existing Word documents. If the add-in has propagated to the platform, headers should automatically be added when the document opens, and there should be a **My Add-in** button in an **Event-activated add-in** group on the **Home** tab of the ribbon. If these things don't happen, propagation to the platform has not completed. Close Word and try again in a while.
+1. If you haven't already, complete the steps in [Start the sample](#start-the-sample)
+1. Open Word, and then open a blank document.
+1. The next step depends on whether the **Event-based add-in activation** group is on the **Home** tab of the ribbon or the add-in is listed in the flyout that opens when you click the **Add-ins** button.
+    
+    - If the group isn't on the ribbon and the add-in isn't listed on the flyout, run `npm stop`. Repeat these deployment check steps in a little while.
+    - If the group isn't on the **Home** tab, but the add-in is listed on the flyout, select it on the flyout to add it to the ribbon. Then go on to the next major step.
+    - If the group is on the ribbon, go on to the next major step. 
+
 1. Select the **My add-ins** button to open the task pane.
 1. Select any of the links on the task pane to add or change the header.
-
-    1. Close Word if it's running, and then immediately reopen it.
-    1. Navigate to the **Office-Add-in-samples\Samples\word-add-label-on-open** folder in a command prompt, terminal, or bash shell.
-    1. If you haven't already, run `npm install`.
-    1. Run `npm run signin`. You will be prompted to sign in to your Microsoft 365 tenant even if you are already signed in. Follow the prompts to sign in.
-    1. Run `npm run build:dev`. This will create a **\dist** folder and put the **commands.js** file there. The **webpack.config.js** file gives this folder the alias **public**, which is where the manifest has told Word to expect it.
-    1. Run `npm run dev-server`. This launches the server.
-    1. Open Word, and then open a blank document.
-    1. The last deployment check step depends on whether the **Event-based add-in activation** group is on the **Home** tab of the ribbon or the add-in is listed in the flyout that opens when you click the **Add-ins** button.
-    
-       - If the group isn't on the ribbon and the add-in isn't listed on the flyout, run `npm stop`. Repeat these deployment check steps in a little while.
-       - If the group isn't on the **Home** tab, but the add-in is listed on the flyout, select it on the flyout to add it to the ribbon. Then go on to the next major step.
-       - If the group is on the ribbon, go on to the next major step. 
 
 > **Important:** When you finish a testing session, run `npm stop` to shut down the server. When you are finished working with the sample, [uninstall it](#uninstall-the-add-in).
 
