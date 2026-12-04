@@ -15,15 +15,15 @@
   <HighResolutionIconUrl DefaultValue="https://magnitudle.github.io/excel-addin/icon-128.png" />
   <SupportUrl DefaultValue="https://www.magnitudle.net/contact-us" />
   <AppDomains>
-    <AppDomain>magnitudle.github.io</AppDomain>
-    <AppDomain>www.magnitudle.net</AppDomain>
+    <AppDomain>https://magnitudle.github.io</AppDomain>
+    <AppDomain>https://www.magnitudle.net</AppDomain>
   </AppDomains>
   <Hosts>
     <Host Name="Workbook" />
   </Hosts>
   <Requirements>
-    <Sets DefaultMinVersion="1.2">
-      <Set Name="ExcelApi" MinVersion="1.2" />
+    <Sets DefaultMinVersion="1.7">
+      <Set Name="ExcelApi" MinVersion="1.7" />
     </Sets>
   </Requirements>
   <DefaultSettings>
