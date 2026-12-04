@@ -63,6 +63,7 @@ The following samples show how to access and work with a user's Microsoft Graph 
 
 | Name           | Description  |
 | -------------- | ------------ |
+| [Open dialogs in Office Add-ins](Samples/office-dialog-api) | Shows how to open pop-up and iframe dialogs from a task pane or ribbon command, return a number, and handle dialog errors in Word, Excel, PowerPoint, and Outlook. |
 | [Save custom settings in your Office Add-in](Samples/office-add-in-save-custom-settings) | Shows how to save custom settings inside an Office Add-in. The add-in stores data as key/value pairs, using the JavaScript API for Office property bag, browser cookies, web storage (localStorage and sessionStorage), or by storing the data in a hidden div in the document. |
 | [Use keyboard shortcuts for Office Add-in actions](Samples/office-keyboard-shortcuts) | Shows how to create custom keyboard shortcuts to invoke certain actions for your Office Add-in. |
 | [Define KeyTips for the ribbon controls of an Office Add-in](Samples/office-keytips) | Shows how to define KeyTips for ribbon controls of an Office Add-in. |
@@ -111,6 +112,7 @@ The following samples show how to access and work with a user's Microsoft Graph 
 | [Load and write Open XML in your Word add-in](Samples/word-add-in-load-and-write-open-xml) | Shows how to add a variety of rich content types to a Word document using the **setSelectedDataAsync** method with **ooxml** coercion type.|
 | [Manage citations with your Word add-in](Samples/word-citation-management)| Shows how to manage citations in a Word document.|
 | [Assemble a Statement of Work in Word](Samples/word-document-assembly) | Shows how to assemble a Statement of Work using reusable OOXML content, customer content controls, a bundled project-costs document, and a configurable project team table. |
+| [Convert between Word and Markdown](Samples/word-markdown-conversion) | Convert Markdown into editable Word headings, lists, tables, and formatted ranges, then export the document body to Markdown. |
 
 ## Shared JavaScript runtime
 

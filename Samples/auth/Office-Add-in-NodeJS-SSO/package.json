@@ -7,6 +7,7 @@
     "start": "node ./bin/www"
   },
   "dependencies": {
+    "@azure/msal-node": "^7.1.0",
     "@types/office-js": "^1.0.568",
     "cookie-parser": "~1.4.7",
     "debug": "~4.4.3",
@@ -16,11 +17,10 @@
     "http-errors": "~2.0.1",
     "jshint": "^2.13.6",
     "jsonwebtoken": "^9.0.3",
+    "jwks-rsa": "^3.2.1",
     "morgan": "^1.11.0",
     "node-fetch": "^3.3.2",
     "pug": "^3.0.3",
-    "@azure/msal-node": "5.0.2",
-    "jwks-rsa": "^3.2.1",
     "uuid": "^14.0.0"
   },
   "devDependencies": {
@@ -34,6 +34,8 @@
     "lodash": ">=4.17.21",
     "minimatch": ">=5.0.0",
     "uuid": "$uuid",
-    "body-parser": ">=1.20.6"
+    "body-parser": ">=1.20.6",
+    "minimatch@7 - 10": "^11.0.1",
+    "@azure/msal-node@5 - 6": "^7.1.0"
   }
 }

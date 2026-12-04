@@ -1,0 +1,44 @@
+[
+  {
+    "name": "word-markdown-conversion",
+    "reponame": "office-add-in-samples",
+    "source": "officedev",
+    "title": "Convert between Word and Markdown",
+    "shortDescription": "Convert Markdown into editable Word content, then export the document body to Markdown.",
+    "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-markdown-conversion",
+    "longDescription": [
+      "Use the Word APIs to convert Markdown headings, emphasis, links, code, nested lists, and tables into editable document content. Export supported body content to Markdown without changing the Word document."
+    ],
+    "creationDateTime": "2026-11-30",
+    "updateDateTime": "2026-11-30",
+    "products": ["Office", "Word"],
+    "metadata": [
+      { "key": "CLIENT-SIDE-DEV", "value": "TypeScript" }
+    ],
+    "thumbnails": [],
+    "authors": [
+      {
+        "gitHubAccount": "microsoft",
+        "pictureUrl": "https://github.com/microsoft.png",
+        "name": "Microsoft"
+      }
+    ],
+    "references": [
+      {
+        "name": "Word add-ins overview",
+        "description": "Build add-ins that work with Word document content.",
+        "url": "https://learn.microsoft.com/office/dev/add-ins/word/word-add-ins-programming-overview"
+      },
+      {
+        "name": "Application-specific API model",
+        "description": "Batch Word.js operations with request contexts, loads, and synchronization.",
+        "url": "https://learn.microsoft.com/office/dev/add-ins/develop/application-specific-api-model"
+      },
+      {
+        "name": "Word Range.getHtml API",
+        "description": "Read inline formatting for Markdown export.",
+        "url": "https://learn.microsoft.com/javascript/api/word/word.range#word-word-range-gethtml-member(1)"
+      }
+    ]
+  }
+]
