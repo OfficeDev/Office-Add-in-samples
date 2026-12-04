@@ -4,7 +4,12 @@ const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 module.exports = async (env = {}) => ({
   devtool: "source-map",
-  entry: { taskpane: "./src/taskpane/taskpane.ts" },
+  entry: {
+    taskpane: "./src/taskpane/taskpane.ts",
+    dialog: "./src/auth/dialog.ts",
+    callback: "./src/auth/callback.ts",
+    "popup-relay": "./src/auth/popup-relay.ts",
+  },
   output: { clean: true },
   resolve: { extensions: [".ts", ".js"] },
   module: {
@@ -29,6 +34,21 @@ module.exports = async (env = {}) => ({
       template: "./src/taskpane/taskpane.html",
       chunks: ["taskpane"],
     }),
+    new HtmlWebpackPlugin({
+      filename: "auth.html",
+      template: "./src/auth/auth.html",
+      chunks: ["callback"],
+    }),
+    new HtmlWebpackPlugin({
+      filename: "popup-relay.html",
+      template: "./src/auth/popup-relay.html",
+      chunks: ["popup-relay"],
+    }),
+    new HtmlWebpackPlugin({
+      filename: "dialog.html",
+      template: "./src/auth/dialog.html",
+      chunks: ["dialog"],
+    }),
     new CopyWebpackPlugin({
       patterns: [
         { from: "assets/icon-*.png", to: "assets/[name][ext]" },
@@ -40,7 +60,10 @@ module.exports = async (env = {}) => ({
     }),
   ],
   devServer: {
-    headers: { "Access-Control-Allow-Origin": "*" },
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+      "Cache-Control": "no-store",
+    },
     server: {
       type: "https",
       options: env.WEBPACK_SERVE ? await devCerts.getHttpsServerOptions() : {},
