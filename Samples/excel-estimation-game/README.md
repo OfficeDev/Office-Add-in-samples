@@ -26,7 +26,7 @@ This sample builds a small estimation game that runs in an Excel task pane. Ever
 - Writing a full practice set as a formatted table in one action.
 - Storing a daily streak and score in `localStorage`, with no account and no network calls besides loading the add-in pages and Office.js.
 
-The question facts come from the Magnitudle open facts dataset, released under CC BY 4.0. The full daily game is at [magnitudle.net](https://www.magnitudle.net/).
+The question facts come from the Magnitudle open facts dataset, released under CC BY 4.0. The full daily game is at [magnitudle](https://www.magnitudle.net/).
 
 ## Applies to
 
