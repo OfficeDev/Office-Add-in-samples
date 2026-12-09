@@ -1,0 +1,193 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "id": "5c460c87-f42a-4aa7-9f05-4a42968211d5",
+  "version": "1.0.0",
+  "name": {
+    "short": "Sync CF Sample",
+    "full": "Synchronous custom function sample"
+  },
+  "description": {
+    "short": "Read a cell value with a synchronous custom function.",
+    "full": "Shows how to use a shared runtime and a synchronous custom function to read a cell value during Excel formula evaluation."
+  },
+  "developer": {
+    "name": "Contoso",
+    "websiteUrl": "https://www.contoso.com",
+    "privacyUrl": "https://www.contoso.com/privacy",
+    "termsOfUseUrl": "https://www.contoso.com/terms"
+  },
+  "icons": {
+    "outline": "assets/icon-32.png",
+    "color": "assets/icon-64.png"
+  },
+  "accentColor": "#217346",
+  "localizationInfo": {
+    "defaultLanguageTag": "en-us",
+    "additionalLanguages": []
+  },
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "Document.ReadWrite.User",
+          "type": "Delegated"
+        }
+      ]
+    }
+  },
+  "validDomains": [
+    "localhost"
+  ],
+  "extensions": [
+    {
+      "requirements": {
+        "scopes": [
+          "workbook"
+        ]
+      },
+      "runtimes": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "SharedRuntime",
+                "minVersion": "1.1"
+              }
+            ]
+          },
+          "id": "SharedRuntime",
+          "type": "general",
+          "code": {
+            "page": "https://localhost:3000/taskpane.html",
+            "script": "https://localhost:3000/functions.js"
+          },
+          "lifetime": "long",
+          "actions": [
+            {
+              "id": "ShowTaskpane",
+              "type": "openPage",
+              "pinnable": false
+            }
+          ],
+          "customFunctions": {
+            "namespace": {
+              "id": "SyncCFSample",
+              "name": "SyncCFSample"
+            },
+            "metadataUrl": "https://localhost:3000/functions.json"
+          }
+        }
+      ],
+      "ribbons": [
+        {
+          "requirements": {
+            "capabilities": [
+              {
+                "name": "AddinCommands",
+                "minVersion": "1.1"
+              }
+            ],
+            "scopes": [
+              "workbook"
+            ],
+            "formFactors": [
+              "desktop"
+            ]
+          },
+          "contexts": [
+            "default"
+          ],
+          "tabs": [
+            {
+              "builtInTabId": "TabHome",
+              "groups": [
+                {
+                  "id": "SyncCFGroup",
+                  "label": "Sync CF Sample",
+                  "icons": [
+                    {
+                      "size": 16,
+                      "url": "https://localhost:3000/assets/icon-16.png"
+                    },
+                    {
+                      "size": 32,
+                      "url": "https://localhost:3000/assets/icon-32.png"
+                    },
+                    {
+                      "size": 80,
+                      "url": "https://localhost:3000/assets/icon-80.png"
+                    }
+                  ],
+                  "controls": [
+                    {
+                      "id": "TaskpaneButton",
+                      "type": "button",
+                      "label": "Show task pane",
+                      "icons": [
+                        {
+                          "size": 16,
+                          "url": "https://localhost:3000/assets/icon-16.png"
+                        },
+                        {
+                          "size": 32,
+                          "url": "https://localhost:3000/assets/icon-32.png"
+                        },
+                        {
+                          "size": 80,
+                          "url": "https://localhost:3000/assets/icon-80.png"
+                        }
+                      ],
+                      "supertip": {
+                        "title": "Show task pane",
+                        "description": "Open the synchronous custom function sample."
+                      },
+                      "actionId": "ShowTaskpane",
+                      "enabled": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "alternates": [
+        {
+          "hide": {
+            "customOfficeAddin": {
+              "officeAddinId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            }
+          }
+        },
+        {
+          "alternateIcons": {
+            "icon": {
+              "size": 32,
+              "url": "https://localhost:3000/assets/icon-32.png"
+            },
+            "highResolutionIcon": {
+              "size": 64,
+              "url": "https://localhost:3000/assets/icon-64.png"
+            }
+          }
+        }
+      ],
+      "getStartedMessages": [
+        {
+          "requirements": {
+            "scopes": [
+              "workbook"
+            ],
+            "formFactors": [
+              "desktop"
+            ]
+          },
+          "title": "Get started with synchronous custom functions",
+          "description": "On the Home tab, select Show task pane to set up the sample.",
+          "learnMoreUrl": "https://go.microsoft.com/fwlink/?LinkId=276812"
+        }
+      ]
+    }
+  ]
+}

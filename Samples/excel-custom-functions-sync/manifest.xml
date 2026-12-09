@@ -12,9 +12,10 @@
   <DefaultLocale>en-US</DefaultLocale>
 
   <DisplayName DefaultValue="Synchronous custom function sample" />
-  <Description DefaultValue="A synchronous custom function that reads a cell value in tandem with Excel's calculation process." />
+  <Description DefaultValue="A synchronous custom function that reads a cell value during Excel formula evaluation." />
 
   <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png" />
+  <SupportUrl DefaultValue="https://www.contoso.com/help" />
   <Hosts>
     <Host Name="Workbook" />
   </Hosts>
