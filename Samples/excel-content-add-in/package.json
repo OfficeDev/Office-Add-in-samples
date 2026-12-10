@@ -62,6 +62,7 @@
     "serialize-javascript": ">=7.0.5",
     "axios": ">=1.18.0",
     "adm-zip": ">=0.6.0",
-    "websocket-driver": "^0.8.0"
+    "websocket-driver": "^0.8.0",
+    "css-what@<8.1.0": "^8.1.0"
   }
 }
