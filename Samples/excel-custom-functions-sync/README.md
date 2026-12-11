@@ -11,19 +11,18 @@ extensions:
   technologies:
     - Add-ins
   createdDate: 03/19/2026 4:00:00 PM
-description: "Shows how to create a synchronous custom function that reads a cell value in tandem with Excel's calculation process."
+description: "Shows how to create a synchronous custom function that reads a cell value during Excel formula evaluation."
 ---
 
-# Create Synchronous Custom Functions in Excel (preview)
+# Create synchronous custom functions in Excel
 
 <img src="./assets/thumbnail.png" width="800" alt="A workbook with a synchronous custom function reading cell values.">
 
-This sample shows how to create a synchronous custom function that reads a cell value in tandem with Excel calculation processes. You'll learn how to:
+This sample shows how to create a synchronous custom function that reads a cell value during Excel formula evaluation. You'll learn how to:
 
 - Create synchronous custom functions in Excel
 - Use the shared runtime
-
-> **Note:** Synchronous custom functions are currently in public preview and require the [preview version of the Office JavaScript API](https://officeapis.public.onecdn.static.microsoft/beta/office.js). Do not use this feature in a production add-in.
+- Configure the same add-in with either an add-in only XML manifest or the unified manifest for Microsoft 365
 
 ## How to run this sample
 
@@ -36,23 +35,25 @@ This sample shows how to create a synchronous custom function that reads a cell 
 
 1. Open a Command Prompt, Terminal, or bash shell.
 1. Run `npm install`.
-1. When the installation is finished, run `npm start`. A web server launches and Excel opens. This may take several minutes.
+1. When the installation is finished, choose a manifest:
+   - Run `npm run start:xml` to use the add-in only XML manifest. This option supports the widest range of Office clients.
+   - Run `npm run start:unified` to use the unified manifest for Microsoft 365 on a [supported client and platform](https://learn.microsoft.com/office/dev/add-ins/develop/unified-manifest-overview#client-and-platform-support).
+1. A web server launches and Excel opens. This may take several minutes.
 1. See [Use the sample add-in](#use-the-sample-add-in) for instructions about running the add-in.
 
-> **Note**: It is important to uninstall the add-in completely after working with it. To do so, run `npm stop` in the same window that you ran `npm start`. Close Excel. We recommend that you [clear the office cache](https://learn.microsoft.com/office/dev/add-ins/testing/clear-cache).
+> **Note:** Stop the add-in with the command that matches the manifest you started: `npm run stop:xml` or `npm run stop:unified`. Before switching manifests, stop the running add-in and close Excel. We recommend that you [clear the Office cache](https://learn.microsoft.com/office/dev/add-ins/testing/clear-cache).
 
 ## Use the sample add-in
 
 1. If the **Sync CF Sample** control group doesn't automatically appear on the Excel **Home** tab ribbon, select the **Add-ins** button on the **Home tab**. Select the add-in on the flyout that opens. 
 1. Select the **Set up sample data** button in the task pane to populate the active worksheet with sample values.
-2. Cells B2 and B3 use the `GETCELLVALUE` synchronous custom function to read values from A2 and A3.
-3. Change the values in A2 or A3 to see the synchronous custom function update automatically during Excel's calculation.
+1. Cells B2 and B3 use the `GETCELLVALUE` custom function to read values from A2 and A3.
+1. Change the values in A2 or A3 to see the custom function update.
+1. Select cell B2, select **Formulas** > **Evaluate Formula**, and step through the formula. The `@supportSync` metadata allows the custom function to return its result while Excel is evaluating the formula.
 
 The add-in adds the following custom function to the workbook.
 
-- `=SyncCFSample.GETCELLVALUE("A1")`: Reads the value of the specified cell, evaluated synchronously with Excel's calculation.
-
-> **Note**: It is important to uninstall the add-in completely after working with it. To do so, run `npm stop` in the same window that you ran `npm start`. Close Excel. We recommend that you [clear the office cache](https://learn.microsoft.com/office/dev/add-ins/testing/clear-cache).
+- `=SyncCFSample.GETCELLVALUE("A1")`: Reads the value of the specified cell and supports Excel processes that require a synchronous result.
 
 ## Explore sample files
 
@@ -68,7 +69,8 @@ These are the important files in the sample project.
 |   | tasks.json
 | assets/                       Static assets, such as images
 | babel.config.json
-| manifest*.xml                 Manifest file
+| manifest.xml                  Add-in only XML manifest
+| manifest.json                 Unified manifest for Microsoft 365
 | package.json
 | README.md
 | src/                          Add-ins source code
@@ -85,18 +87,24 @@ These are the important files in the sample project.
 
 ### Create the synchronous custom function
 
-The `getCellValue` function in [functions.ts](src/functions/functions.ts) is marked with `@supportSync` so that it evaluates during Excel's calculation cycle. It creates a new `Excel.RequestContext`, calls `setInvocation` with the invocation parameter, and reads a cell value. For more details see the `getCellValue` function in [functions.ts](src/functions/functions.ts).
+The `getCellValue` function in [functions.ts](src/functions/functions.ts) is marked with `@supportSync` so that it can return a result during supported synchronous Excel processes, such as formula evaluation. It creates a new `Excel.RequestContext`, calls `setInvocation` with the invocation parameter, and reads a cell value. For more details, see the `getCellValue` function in [functions.ts](src/functions/functions.ts).
+
+### Choose a manifest
+
+Both manifests configure the same custom function namespace, shared runtime, metadata, script, and task pane. They use separate manifest IDs, and the unified manifest links to the XML add-in as an alternate version. Use **manifest.xml** for the broadest client compatibility. Use **manifest.json** to explore the unified manifest for Microsoft 365. The unified manifest requires a supported Office client and uses `Document.ReadWrite.User`, `SharedRuntime 1.1`, a long-lived runtime, and the same `SyncCFSample` namespace as the XML manifest.
+
+Validate both manifests by running `npm run validate`.
 
 ### Set up and use the custom function
 
-The [taskpane.js](src/taskpane/taskpane.js) file populates sample data in column A and inserts formulas using `GETCELLVALUE` in column B. When you change a value in column A, the synchronous custom function re-evaluates during the Excel calculation and column B updates automatically.
+The [taskpane.js](src/taskpane/taskpane.js) file populates sample data in column A and inserts formulas using `GETCELLVALUE` in column B. When you change a value in column A, the custom function recalculates and column B updates.
 
 ## Troubleshooting
 
 If you have problems running the sample, take the following steps.
 
 - Close any open instances of Excel.
-- Open a Command Prompt, Terminal, or bash shell in the project sample and run `npm stop`.
+- Open a Command Prompt, Terminal, or bash shell in the project sample and run `npm run stop:xml` or `npm run stop:unified`, depending on the manifest you started.
 - Try to run the sample again.
 
 If you still have problems, see [troubleshoot development errors](https://learn.microsoft.com//office/dev/add-ins/testing/troubleshoot-development-errors) or [create a GitHub issue](https://aka.ms/officedevkitnewissue) and we'll help you.
