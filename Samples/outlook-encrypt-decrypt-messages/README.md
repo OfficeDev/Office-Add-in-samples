@@ -123,6 +123,7 @@ Once decryption is complete, the message body and attachments are shown and the 
 | 1.1 | May 26, 2026 | Updated the event name. |
 | 1.2 | June 23, 2026 | Updated to Mailbox requirement set 1.16. |
 | 1.3 | September 10, 2026 | Updated the Office.js CDN URL. |
+| 1.4 | December 10, 2026 | Updated to the production Office.js CDN endpoint instead of the preview endpoint. |
 
 ## Copyright
 

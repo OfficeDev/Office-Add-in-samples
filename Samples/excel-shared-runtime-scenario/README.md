@@ -41,7 +41,7 @@ This sample shows how to create contextual ribbon buttons that are enabled based
 ## Prerequisites
 
 - A Microsoft 365 tenant.
-- Office 2304 (Build 16320.20000) or later for unified manifest support.
+- For the unified manifest, a supported version of Excel. See [Client and platform support](https://learn.microsoft.com/office/dev/add-ins/develop/unified-manifest-overview#client-and-platform-support).
 
 ## Solution
 
@@ -57,6 +57,7 @@ Version  | Date | Comments
 1.1 | August 5, 2021 | Updated to GitHub page hosting.
 1.2 | April 2026 | Added unified manifest support.
 1.3 | September 10, 2026 | Updated the Office.js CDN URL.
+1.4 | December 10, 2026 | Updated the connection dialog to use the production Office.js CDN. Removed the preview note for custom functions and updated unified manifest support guidance.
 
 ## Scenario: A contextual add-in
 
@@ -70,7 +71,7 @@ Additionally the add-in has a custom function that can display a filtered view o
 
 ### Unified or XML manifest options
 
-There are two types of manifests for Office Add-ins. For more information about the differences between them, see [Office Add-ins manifest](https://learn.microsoft.com/office/dev/add-ins/develop/add-in-manifests). 
+There are two types of manifests for Office Add-ins. For more information about the differences between them, see [Office Add-ins manifest](https://learn.microsoft.com/office/dev/add-ins/develop/add-in-manifests).
 
 To use the unified manifest for Microsoft 365, follow the steps in [Run the sample with the unified manifest](#run-the-sample-with-the-unified-manifest). To use the add-in only manifest, follow the steps in [Run the sample with the XML manifest in Excel on the web](#run-the-sample-with-the-xml-manifest-in-excel-on-the-web) or [Run the sample with the XML manifest from localhost](#run-the-sample-with-the-xml-manifest-from-localhost).
 
@@ -114,7 +115,7 @@ To run code when the document opens, the add-in relies on the `Office.Initialize
 ```typescript
 Office.initialize = async () => {
     ensureStateInitialized(true);
-    
+
     ...
 ```
 
@@ -142,9 +143,8 @@ export async function monitorSheetChanges() {
 
 This sample includes a **manifest.json** file that uses the [unified manifest format for Microsoft 365](https://learn.microsoft.com/microsoft-365/extensibility/schema).
 
-**Important:** Custom functions are only available in preview with the unified manifest. Do not use custom functions with the unified manifest in a production add-in.
-
-**Note:** The unified manifest requires Office 2304 (Build 16320.20000) or later.
+> [!NOTE]
+> Unified manifest support depends on the Excel client and version. See [Client and platform support](https://learn.microsoft.com/office/dev/add-ins/develop/unified-manifest-overview#client-and-platform-support).
 
 ### Build and run with the unified manifest
 
@@ -186,30 +186,30 @@ You can run this sample in Excel on the web. The add-in web files are served fro
 If you prefer to host the web server for the sample on your computer, follow these steps:
 
 1. You need http-server to run the local web server. If you haven't installed this yet you can do this with the following command:
-    
+
     ```console
     npm install --global http-server
     ```
-    
+
 1. Use a tool such as openssl to generate a self-signed certificate for the web server. Move the `cert.pem` and `key.pem` files to the `Samples/excel-shared-runtime-scenario` folder for this sample.
 1. From a command prompt, go to the `Samples/excel-shared-runtime-scenario` folder and run the following command:
-    
+
     ```console
     http-server -S --cors . -p 3000
     ```
-    
+
 1. To reroute to localhost run office-addin-https-reverse-proxy. If you haven't installed this you can do this with the following command:
-    
+
     ```console
     npm install --global office-addin-https-reverse-proxy
     ```
-    
+
     To reroute run the following in another command prompt:
-    
+
     ```console
     office-addin-https-reverse-proxy --url http://localhost:3000
     ```
-    
+
 1. Follow the steps in [Run the sample with the XML manifest in Excel on the web](#run-the-sample-with-the-xml-manifest-in-excel-on-the-web), but upload the `manifest-localhost.xml` file for step 6.
 
 ## Security notes
