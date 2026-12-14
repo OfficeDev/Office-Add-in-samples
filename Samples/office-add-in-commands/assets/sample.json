@@ -8,7 +8,7 @@
         "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/word-add-in-get-set-edit-openxml",
         "longDescription": "Office Add-in commands enable developers to extend the Office user interface such as the Office Ribbon to create awesome, efficient add-ins. These samples show you how to use add-in commands in Excel, Word, and PowerPoint add-ins.",
         "creationDateTime": "2021-12-13",
-        "updateDateTime": "2021-12-13",
+        "updateDateTime": "2026-12-10",
         "products": [
             "Office"
         ],
