@@ -33,7 +33,8 @@
     },
     "glob": {
       "minimatch": "^11.0.8"
-    }
+    },
+    "css-what@<8.1.0": "^8.1.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",
