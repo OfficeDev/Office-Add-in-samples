@@ -13,7 +13,7 @@ extensions:
   createdDate: 5/1/2019 1:25:00 PM
 ---
 
-# Using storage to share data between UI-less custom functions and the task pane
+# Share data between custom functions and a task pane without a shared runtime
 
 If you need to share data values between your UI-less custom functions and the task pane, you can use the OfficeRuntime.storage object. UI-less custom functions and task do not share the same runtime and cannot access the same data. OfficeRuntime.storage saves simple key/value pairs that you can access from both UI-less custom functions and the task pane.
 
@@ -33,7 +33,7 @@ To learn more about UI-less custom functions, see [Authentication for UI-less cu
 
 Solution | Author(s)
 ---------|----------
-Using storage to share data between UI-less custom functions and the task pane | Microsoft
+Share data between custom functions and a task pane without a shared runtime | Microsoft
 
 ### Version history ###
 
@@ -43,8 +43,9 @@ Version  | Date | Comments
 1.1 | May 26, 2021 | Updated to use GitHub pages for hosting.
 1.2 | July 28, 2022 | Updated JavaScript variable declarations.
 1.3 | September 10, 2026 | Updated the Office.js CDN URL.
+1.4 | December 10, 2026 | Updated the sample title.
 
-## Sample: Sharing data between custom functions and the task pane
+## Sample: Sharing data between custom functions and a task pane without a shared runtime
 
 This sample code shows how to share data between UI-less custom functions and the task pane. The task pane allows the user to enter a key/value pair and save it to storage. Then in a UI-less custom function, the value can be retrieved using the `GETVALUE(key)` custom function. Or the user can use the `STOREVALUE(key,value)` custom function to store a value, and then retrieve it in the task pane.
 
@@ -57,9 +58,9 @@ You can run this sample in Excel in a browser. The add-in web files are served f
 1. Choose **Excel**, and then open a new document.
 1. Open the **Insert** tab on the ribbon and choose **Office Add-ins**.
 1. On the **Office Add-ins** dialog, select the **MY ADD-INS** tab, choose **Manage My Add-ins**, and then **Upload My Add-in**.
-   ![The Office Add-ins dialog with a drop-down in the upper right reading "Manage my add-ins" and a drop-down below it with the option "Upload My Add-in"](../../Samples/images/office-add-ins-my-account.png)
+   ![The Office Add-ins dialog with a drop-down in the upper right reading "Manage my add-ins" and a drop-down below it with the option "Upload My Add-in"](../../images/office-add-ins-my-account.png)
 1. Browse to the add-in manifest file, and then select **Upload**.
-   ![The upload add-in dialog with buttons for browse, upload, and cancel.](../../Samples/images/upload-add-in.png)
+   ![The upload add-in dialog with buttons for browse, upload, and cancel.](../../images/upload-add-in.png)
 1. Verify that the add-in loaded successfully. You will see a **Show Taskpane** button on the **Home** tab on the ribbon.
 
 Once the add-in is loaded use the following steps to try out the functionality.

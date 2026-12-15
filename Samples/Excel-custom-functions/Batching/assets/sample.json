@@ -5,7 +5,7 @@
       "source": "officedev",
       "title": "Custom function batching pattern",
       "shortDescription": "If your functions call a remote service, use a batching pattern to reduce the number of network calls to the service.",
-      "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Excel-custom-functions/Batching",
+      "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/Excel-custom-functions/Batching",
       "longDescription": [
         "Use a batching pattern to reduce the number of network calls your custom functions make to their remote web service. Batching the requests improves network performance."
       ],
