@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Make the script file executable
         run: chmod +x ./npm-audit-fix.sh
       - name: Set up node
@@ -44,27 +46,33 @@ jobs:
         id: run_git_ls_remote_origin_autorun_npm_audit_fix
       - name: Delete autorun-npm-audit-fix if it exists
         if: ${{ contains(steps.run_git_ls_remote_origin_autorun_npm_audit_fix.outputs.git_ls_remote_origin_autorun_npm_audit_fix, '/autorun-npm-audit-fix') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           echo "Deleting remote autorun-npm-audit-fix branch"
-          git push origin --delete autorun-npm-audit-fix
+          auth_header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic $auth_header" push origin --delete autorun-npm-audit-fix
       - name: Add any changes
         run: |
           echo "Determining if there are any changes"
           git config user.name github-actions
           git config user.email github-actions@github.com
           git checkout -b autorun-npm-audit-fix
-          git add .
-      - name: Run git status
+          git add --update -- ':(glob)**/package-lock.json'
+      - name: Get staged lockfile changes
         run: |
           {
-            echo 'git_status<<EOF'
-            git status
+            echo 'staged_files<<EOF'
+            git diff --cached --name-only
             echo EOF
           } >> "$GITHUB_OUTPUT"
-        id: run_git_status
+        id: staged_changes
       - name: Commit and push changes if any
-        if: ${{ !contains(steps.run_git_status.outputs.git_status, 'nothing to commit, working tree clean') }}
+        if: ${{ steps.staged_changes.outputs.staged_files != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           echo "Committing and pushing changes to autorun-npm-audit-fix branch"
           git commit -m "Automatically run npm audit fix"
-          git push --set-upstream origin autorun-npm-audit-fix
+          auth_header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.${GITHUB_SERVER_URL}/.extraheader=AUTHORIZATION: basic $auth_header" push --set-upstream origin autorun-npm-audit-fix
