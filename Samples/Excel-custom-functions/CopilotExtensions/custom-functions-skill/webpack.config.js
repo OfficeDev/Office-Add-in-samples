@@ -89,6 +89,7 @@ module.exports = async (env, options) => {
           {
             from: "appPackage/skills",
             to: "skills",
+            info: { minimized: true },
           },
         ],
       }),
