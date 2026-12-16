@@ -55,22 +55,6 @@
       },
       "runtimes": [
         {
-          "id": "TaskPaneRuntime",
-          "type": "general",
-          "code": {
-            "page": "https://localhost:3000/taskpane.html"
-          },
-          "lifetime": "short",
-          "actions": [
-            {
-              "id": "TaskPaneRuntimeShow",
-              "type": "openPage",
-              "pinnable": false,
-              "view": "dashboard"
-            }
-          ]
-        },
-        {
           "id": "FunctionsRuntime",
           "type": "general",
           "code": {
