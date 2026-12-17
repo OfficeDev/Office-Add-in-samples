@@ -10,7 +10,7 @@
         "Shows how to create a custom skill for Copilot in Excel that uses the Excel-specific APIs in the Office JavaScript library to find and chart table rows which embody an accelerating growth trend.."
       ],
       "creationDateTime": "2026-07-15",
-      "updateDateTime": "2026-07-15",
+      "updateDateTime": "2026-12-16",
       "products": [
         "Office",
         "Excel",

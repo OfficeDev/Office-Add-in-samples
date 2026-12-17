@@ -51,6 +51,9 @@ The following samples show how to access and work with a user's Microsoft Graph 
 |:--------------------|:-----------|:--------------------|
 | [Office Add-in with SSO using nested app authentication](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Office-Add-in-SSO-NAA) | Excel<br>PowerPoint<br>Word | Shows how to use MSAL.js nested app authentication (NAA) in an Office Add-in to access Microsoft Graph APIs for the signed-in user. The sample displays the signed-in user's name and email. It also inserts the names of files from the user's Microsoft OneDrive account into the document. |
 | [Office Add-in with SSO using nested app authentication](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO-NAA) | Outlook | Shows how to use MSAL.js nested app authentication (NAA) in an Outlook Add-in to access Microsoft Graph APIs for the signed-in user. The sample displays the signed-in user's name and email. It also inserts the names of files from the user's Microsoft OneDrive account into a new message body. |
+| [Use nested app authentication with an Internet Explorer fallback in Outlook](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO-NAA-IE) | Outlook | Uses MSAL.js nested app authentication to retrieve the signed-in user's profile and OneDrive file names through Microsoft Graph. Includes an authentication fallback for Outlook versions that use Internet Explorer 11. |
+| [Send identity claims to resources using nested app authentication and SSO](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO-NAA-Identity) | Outlook | Shows how to pass Microsoft Entra access tokens from an Outlook add-in to a protected web API to identify users and manage a per-user to-do list. |
+| [Use nested app authentication with event-based activation in Outlook](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Event-SSO-NAA) | Outlook | Uses MSAL.js nested app authentication and Microsoft Graph during event-based activation to add the signed-in user's name as a signature to new messages and meeting invitations. |
 | [Use SSO with event-based activation in an Outlook add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO-events) | Outlook | Shows how to use SSO to access a user's Microsoft Graph data from an event handled by an Outlook add-in. |
 | [SSO Sample Outlook Add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Outlook-Add-in-SSO) | Outlook | Uses Office's SSO feature to give the add-in access to Microsoft Graph data. |
 | [Get OneDrive data using Microsoft Graph and MSAL.js in an Office Add-in](https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/auth/Office-Add-in-Microsoft-Graph-React) | Excel | Builds an Office Add-in as a single-page application (SPA) with no backend. The sample uses Microsoft Graph to access workbooks stored in OneDrive for Business. Information from the workbooks is then inserted into an Office document. |
@@ -63,6 +66,7 @@ The following samples show how to access and work with a user's Microsoft Graph 
 
 | Name           | Description  |
 | -------------- | ------------ |
+| [Add ribbon buttons and menus to Office Add-ins](Samples/office-add-in-commands) | Shows how to add ribbon buttons and dropdown menus to Excel, PowerPoint, and Word add-ins to open a task pane or retrieve data. |
 | [Open dialogs in Office Add-ins](Samples/office-dialog-api) | Shows how to open pop-up and iframe dialogs from a task pane or ribbon command, return a number, and handle dialog errors in Word, Excel, PowerPoint, and Outlook. |
 | [Save custom settings in your Office Add-in](Samples/office-add-in-save-custom-settings) | Shows how to save custom settings inside an Office Add-in. The add-in stores data as key/value pairs, using the JavaScript API for Office property bag, browser cookies, web storage (localStorage and sessionStorage), or by storing the data in a hidden div in the document. |
 | [Use keyboard shortcuts for Office Add-in actions](Samples/office-keyboard-shortcuts) | Shows how to create custom keyboard shortcuts to invoke certain actions for your Office Add-in. |
@@ -93,14 +97,15 @@ The following samples show how to access and work with a user's Microsoft Graph 
 | [Mail merge with an Excel add-in](Samples/excel-add-in-mail-merge) | Shows how to create an Excel add-in that uses Microsoft Graph and Excel data to send bulk emails. |
 | [Import and visualize sales data in Excel](Samples/excel-track-sales) | Combines the Excel JavaScript API with a Fluent UI task pane to import demo sales by product and date range, customize table styles and column visibility, and create and customize charts. |
 | [Create custom contextual tabs on the ribbon](Samples/office-contextual-tabs) | This sample shows how to create a custom contextual tab on the ribbon in the Office UI. The sample creates a table, and when the user moves the focus inside the table, the custom tab is displayed. When the user moves outside the table, the custom tab is hidden. |
-| [Custom function sample using web worker](Excel-custom-functions/web-worker) | Shows how to use web workers in custom functions to prevent blocking the UI of your Office Add-in. |
+| [Custom function sample using web worker](Samples/Excel-custom-functions/web-worker) | Shows how to use web workers in custom functions to prevent blocking the UI of your Office Add-in. |
 | [Use storage techniques to access data from an Office Add-in when offline](Samples/Excel.OfflineStorageAddin) | Demonstrates how you can implement localStorage to enable limited functionality for your Office Add-in when a user experiences lost connection. |
-| [Custom function batching pattern](Excel-custom-functions/Batching) | Batch multiple calls into a single call to reduce the number of network calls to a remote service. |
+| [Custom function batching pattern](Samples/Excel-custom-functions/Batching) | Batch multiple calls into a single call to reduce the number of network calls to a remote service. |
+| [Share data between custom functions and a task pane without a shared runtime](Samples/Excel-custom-functions/Storage) | Use `OfficeRuntime.storage` to share key-value pairs between Excel custom functions and a task pane running in separate runtimes. |
 | [Excel content add-in](Samples/excel-content-add-in) | Embed a content add-in in the Excel grid. |
 | [Excel content add-in with data visualization](Samples/excel-content-data-visualization) | Create an Excel content add-in that includes data visualization. |
 | [Synchronous custom function sample (preview)](Samples/excel-custom-functions-sync) | A synchronous custom function that reads a cell value in tandem with Excel's calculation process using `@supportSync.` This feature is in public preview. |
 | [Skill for Copilot in Excel (preview)](Samples/excel-copilot-skill) | Create a custom skill for Copilot in Excel that uses the Excel-specific APIs in the Office JavaScript library to find and chart table rows which embody an accelerating growth trend. This feature is in public preview. |
-| [Skill for custom functions (preview)](Excel-custom-functions\CopilotExtensions\custom-functions-skill) | Create a custom skill for Copilot in Excel that inserts custom functions into cells in a table to compare purchasing quotes. This feature is in public preview. |
+| [Skill for custom functions (preview)](Samples/Excel-custom-functions/CopilotExtensions/custom-functions-skill) | Create a custom skill for Copilot in Excel that inserts custom functions into cells in a table to compare purchasing quotes. This feature is in public preview. |
 
 ## PowerPoint
 
@@ -113,6 +118,7 @@ The following samples show how to access and work with a user's Microsoft Graph 
 | Name           | Description  |
 | -------------- | ------------ |
 | [Automatically add labels with an add-in when a Word document opens](Samples/word-add-label-on-open)| Shows how to configure a Word add-in to activate when a document opens. |
+| [Auto-open a task pane with a document](Samples/office-add-in-commands/auto-open-task-pane) | Shows how to configure a Word document to automatically open an add-in's task pane when the document opens, and how to turn that behavior on or off. |
 | [Get, edit, and set OOXML content in a Word document with a Word add-in](Samples/word-add-in-get-set-edit-openxml)| Shows how to get, edit, and set OOXML content in a Word document.|
 | [Import a Word document template with a Word add-in](Samples/word-import-template)| Shows how to import templates in a Word document.|
 | [Load and write Open XML in your Word add-in](Samples/word-add-in-load-and-write-open-xml) | Shows how to add a variety of rich content types to a Word document using the **setSelectedDataAsync** method with **ooxml** coercion type.|
@@ -134,7 +140,7 @@ Check out these samples if you want to take advantage of the [shared runtime](ht
 | Name           | Description  |
 | -------------- | ------------ |
 | [Use a shared library to migrate your Visual Studio Tools for Office add-in to an Office web add-in](Samples/VSTO-shared-code-migration) | Provides a strategy for code reuse when migrating from VSTO Add-ins to Office Add-ins. |
-| [Integrate an Azure function with your Excel custom function](Excel-custom-functions/AzureFunction) | Learn how to integrate Azure functions with custom functions to move to the cloud or integrate additional services. |
+| [Integrate an Azure function with your Excel custom function](Samples/Excel-custom-functions/AzureFunction) | Learn how to integrate Azure functions with custom functions to move to the cloud or integrate additional services. |
 | [Dynamic DPI code samples](Samples/dynamic-dpi) | A collection of samples for handling DPI changes in COM, VSTO, and Office Add-ins. |
 | [Rubric grader task pane add-in for OneNote on the web](Samples/onenote-add-in-rubric-grader/) | Explore the basics of OneNote add-ins with a sample tool for teachers. |
 

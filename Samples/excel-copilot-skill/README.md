@@ -54,7 +54,7 @@ This sample shows how to create a custom skill for Copilot in Excel that uses th
 1. In the same window, navigate to the root of this sample, and then install the agent package with the following command.
 
    ```bash
-   atk install --file-path "my-copilot-plugin-skills.zip" --scope Personal
+   atk install --file-path "copilot-skills.zip" --scope Personal
    ```
 
    A successful installation returns output that includes a TitleId and AppId for your account.
@@ -124,7 +124,7 @@ The SKILL.md file contains the basic instructions to Copilot in Excel about when
 
 ## Modify the sample
 
-The source files are in the folder **my-copilot-plugin-skills**. For information about their purposes, see [Create a Copilot skill for Excel that uses the Office JavaScript Library](https://learn.microsoft.com/office/dev/add-ins/excel/excel-copilot-skill).
+The source files are in the folder **copilot-skills**. For information about their purposes, see [Create a Copilot skill for Excel that uses the Office JavaScript Library](https://learn.microsoft.com/office/dev/add-ins/excel/excel-copilot-skill).
 
 An app package with the source files in it has already been created in the root of the sample folder. If you make changes to the source files, you must recreate the package with a ZIP utility. Be sure that you have uninstalled the previous version by following the steps in [Uninstall the sample](#uninstall-the-sample), and then reinstall the package as described in [Run the sample](#run-the-sample).
 
@@ -142,5 +142,6 @@ Create custom skill for Copilot in Excel | Microsoft
 Version  | Date | Comments
 ---------| -----| --------
 1.0  | July 13th, 2026 | Initial release
+1.1  | December 16th, 2026 | Update terminology
 
 <img src="https://pnptelemetry.azurewebsites.net/pnp-officeaddins/samples/excel-copilot-skill" />
