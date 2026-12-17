@@ -20,9 +20,9 @@ description: "Shows how to create a synchronous custom function that reads a cel
 
 This sample shows how to create a synchronous custom function that reads a cell value during Excel formula evaluation. You'll learn how to:
 
-- Create synchronous custom functions in Excel
-- Use the shared runtime
-- Configure the same add-in with either an add-in only XML manifest or the unified manifest for Microsoft 365
+- Create synchronous custom functions in Excel.
+- Use the shared runtime.
+- Configure the same add-in with either an add-in only XML manifest or the unified manifest for Microsoft 365.
 
 ## How to run this sample
 
@@ -45,7 +45,7 @@ This sample shows how to create a synchronous custom function that reads a cell 
 
 ## Use the sample add-in
 
-1. If the **Sync CF Sample** control group doesn't automatically appear on the Excel **Home** tab ribbon, select the **Add-ins** button on the **Home tab**. Select the add-in on the flyout that opens. 
+1. If the **Sync CF Sample** control group doesn't automatically appear on the Excel **Home** tab ribbon, select the **Add-ins** button on the **Home tab**. Select the add-in on the flyout that opens.
 1. Select the **Set up sample data** button in the task pane to populate the active worksheet with sample values.
 1. Cells B2 and B3 use the `GETCELLVALUE` custom function to read values from A2 and A3.
 1. Change the values in A2 or A3 to see the custom function update.

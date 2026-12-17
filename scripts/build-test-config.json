@@ -40,10 +40,6 @@
       "reason": "Archived sample - marked as [ARCHIVED] in README"
     },
     {
-      "path": "Samples/excel-custom-functions-sync",
-      "reason": "Preview sample missing package-lock.json file"
-    },
-    {
       "path": "Samples/excel-add-in-shape-dashboard",
       "reason": "Sample missing package-lock.json file"
     },

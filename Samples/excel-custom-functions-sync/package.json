@@ -25,8 +25,6 @@
     "start:xml:desktop": "office-addin-debugging start manifest.xml desktop",
     "start:xml:web": "office-addin-debugging start manifest.xml web",
     "start:unified": "office-addin-debugging start manifest.json",
-    "start:unified:desktop": "office-addin-debugging start manifest.json desktop",
-    "start:unified:web": "office-addin-debugging start manifest.json web",
     "stop": "npm run stop:xml",
     "stop:xml": "office-addin-debugging stop manifest.xml",
     "stop:unified": "office-addin-debugging stop manifest.json",
