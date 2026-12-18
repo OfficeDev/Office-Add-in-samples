@@ -56,8 +56,6 @@ The sample has two cooperating parts:
 1. The packaged **international-purchase-planner** skill validates workbook data and runs an Office.js script that adds formulas, formatting, and conditional formatting.
 1. The localhost **PURCHASEPLANNER** custom functions provide the latest exchange rate and budget classification used by those formulas.
 
-A minimal task pane runtime provides the activation surface that Excel currently needs to register custom functions from this unified manifest. The pane does not implement purchase-planning features or add a ribbon button.
-
 The custom functions are:
 
 ```excel
@@ -103,7 +101,6 @@ custom-functions-skill/
 |   |-- functions/
 |   |   |-- functions.html
 |   |   |-- functions.ts
-|   |-- taskpane/
 |-- package.json
 ```
 
@@ -111,10 +108,7 @@ custom-functions-skill/
 - The resource files define workbook validation and execution boundaries.
 - `prepare-purchase-comparison.js` validates the workbook and inserts formulas and formatting with Office.js.
 - `functions.ts` implements `FXRATE` and `BUDGETSTATUS`.
-- `manifest.json` registers the skill, custom-functions runtime, metadata URL, and minimal activation surface.
-
-> **Note**:
-> There is a task pane runtime configured in the manifest, and task pane files in **/src/taskpane**. These are required because custom functions in a JavaScript-only runtime aren't registered if there isn't also a browser-based runtime in the add-in. There is no ribbon button for the task pane. 
+- `manifest.json` registers the skill, custom-functions runtime, and metadata URL.
 
 For more information, see:
 

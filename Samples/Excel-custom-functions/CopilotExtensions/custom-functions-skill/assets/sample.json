@@ -10,7 +10,7 @@
       "Shows how to combine a custom skill for Copilot in Excel with JavaScript-only custom functions and the Excel APIs in the Office JavaScript library to convert international vendor quotes into a reporting currency and classify them against budget limits."
     ],
     "creationDateTime": "2026-09-28",
-    "updateDateTime": "2026-09-28",
+    "updateDateTime": "2026-12-16",
     "products": [
       "Office",
       "Excel",

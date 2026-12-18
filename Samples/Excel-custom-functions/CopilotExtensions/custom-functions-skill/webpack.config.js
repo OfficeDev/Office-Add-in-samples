@@ -20,7 +20,6 @@ module.exports = async (env, options) => {
     devtool: "source-map",
     entry: {
       functions: "./src/functions/functions.ts",
-      taskpane: ["./src/taskpane/taskpane.ts", "./src/taskpane/taskpane.html"],
     },
     output: {
       clean: true,
@@ -63,11 +62,6 @@ module.exports = async (env, options) => {
         filename: "functions.html",
         template: "./src/functions/functions.html",
         chunks: ["functions"],
-      }),
-      new HtmlWebpackPlugin({
-        filename: "taskpane.html",
-        template: "./src/taskpane/taskpane.html",
-        chunks: ["taskpane"],
       }),
       new CopyWebpackPlugin({
         patterns: [
