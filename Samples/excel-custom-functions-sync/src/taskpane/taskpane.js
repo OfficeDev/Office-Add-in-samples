@@ -3,7 +3,7 @@
  * See LICENSE in the project root for license information.
  */
 
-/* global document, Excel, Office */
+/* global console, document, Excel, Office */
 
 Office.onReady(() => {
   document.getElementById("setup").onclick = () => tryCatch(setup);
@@ -29,7 +29,7 @@ async function setup() {
     await context.sync();
 
     document.getElementById("status").textContent =
-      "Status: Data ready. Cells B2:B3 use GETCELLVALUE to synchronously read cells A2:A3.";
+      "Status: Data ready. Select B2, then use Formulas > Evaluate Formula to try synchronous evaluation.";
   });
 }
 

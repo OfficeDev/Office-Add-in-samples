@@ -4,10 +4,10 @@
       "reponame": "office-add-in-samples",
       "source": "officedev",
       "title": "Synchronous custom function sample",
-      "shortDescription": "A synchronous custom function that reads a cell value in tandem with Excel's calculation process.",
+      "shortDescription": "A synchronous custom function that reads a cell value during Excel formula evaluation.",
       "url": "https://github.com/OfficeDev/Office-Add-in-samples/tree/main/Samples/excel-custom-functions-sync",
       "longDescription": [
-        "Shows how to create a synchronous custom function using the @supportSync tag that reads a cell value in tandem with Excel's calculation process."
+        "Shows how to create a synchronous custom function using the @supportSync tag that reads a cell value during Excel formula evaluation."
       ],
       "creationDateTime": "2026-03-19",
       "updateDateTime": "2026-09-10",
