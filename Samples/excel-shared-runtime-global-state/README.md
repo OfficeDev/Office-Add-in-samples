@@ -90,8 +90,6 @@ Once the add-in is loaded use the following steps to try out the functionality.
 
 This sample includes a **manifest.json** file that uses the [unified manifest format for Microsoft 365](https://learn.microsoft.com/microsoft-365/extensibility/schema).
 
-**Important:** Custom functions are only available in preview with the unified manifest. Don't use custom functions with the unified manifest in a production add-in.
-
 **Note:** The unified manifest requires Office 2304 (Build 16320.20000) or later.
 
 ### Use the unified manifest
@@ -139,12 +137,6 @@ In current unified-manifest preview behavior, custom functions might not be avai
    ```
 
 1. The add-in loads in Excel with the unified manifest.
-
-For production builds with GitHub Pages URLs:
-```bash
-npm run build
-npm run start:prod
-```
 
 ## Run the sample with the XML manifest in Excel on the web
 
