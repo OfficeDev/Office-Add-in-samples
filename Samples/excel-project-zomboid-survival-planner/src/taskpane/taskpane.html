@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Project Zomboid Survival Planner</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<link rel="stylesheet" href="taskpane.css"/>
+</head>
+<body>
+<header>
+  <h1 data-i18n="title">Survival Planner</h1>
+  <label><span data-i18n="language">Language</span>
+    <select id="lang"><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="ja">日本語</option></select>
+  </label>
+  <p class="note" data-i18n="sampleNote">Sample data only. This add-in does not connect to the game.</p>
+</header>
+
+<section><h2 data-i18n="gps">GPS track replay</h2>
+  <input type="file" id="gpsFile" accept=".csv"/>
+  <input type="range" id="gpsScrub" min="0" max="0" value="0"/>
+  <div id="gpsOut" class="out"></div>
+  <button id="gpsInsert" data-i18n="insertTrack">Insert track table</button>
+</section>
+
+<section><h2 data-i18n="loot">Loot finder</h2>
+  <input id="lootSearch" type="search" placeholder="sledgehammer, kitchen, medical"/>
+  <div id="lootOut" class="out"></div>
+  <button id="lootInsert" data-i18n="insertChecklist">Insert loot checklist</button>
+</section>
+
+<section><h2 data-i18n="compare">Item compare</h2>
+  <select id="itemA"></select><select id="itemB"></select>
+  <button id="compareInsert" data-i18n="insertCompare">Insert comparison</button>
+</section>
+
+<section><h2 data-i18n="risk">Zombie risk matrix</h2>
+  <p class="note" data-i18n="riskNote">Density bands are labelled sample values for the conditional formatting demo.</p>
+  <button id="riskInsert" data-i18n="insertRisk">Insert risk matrix</button>
+</section>
+
+<section><h2 data-i18n="floors">Floor clearing plan</h2>
+  <input id="building" value="Sample warehouse"/>
+  <label><span data-i18n="floorCount">Floors above ground</span> <input id="floorCount" type="number" value="2" min="0" max="10"/></label>
+  <button id="floorInsert" data-i18n="insertFloors">Insert clearing plan</button>
+</section>
+
+<section><h2 data-i18n="markers">Markers</h2>
+  <input id="markerName" placeholder="Base"/><input id="markerX" type="number" placeholder="x"/><input id="markerY" type="number" placeholder="y"/>
+  <select id="markerType"><option>base</option><option>loot</option><option>danger</option><option>fuel</option></select>
+  <button id="markerAdd" data-i18n="addMarker">Add marker</button>
+  <button id="markerInsert" data-i18n="insertMarkers">Insert markers</button>
+  <div id="markerOut" class="out"></div>
+</section>
+
+<section><h2 data-i18n="share">Share link builder</h2>
+  <input id="shareX" type="number" value="13450"/><input id="shareY" type="number" value="1450"/><input id="shareZoom" type="number" value="4"/>
+  <button id="shareBuild" data-i18n="buildLink">Build hash</button>
+  <input id="shareText" placeholder="#13450x1450x4"/>
+  <button id="shareParse" data-i18n="parseLink">Parse hash</button>
+  <div id="shareOut" class="out"></div>
+</section>
+
+<section><h2 data-i18n="route">Route matrix</h2>
+  <select id="fromTown"></select><select id="toTown"></select>
+  <div id="routeOut" class="out"></div>
+  <button id="routeInsert" data-i18n="insertRoute">Insert route matrix</button>
+</section>
+
+<div id="status" role="status"></div>
+<script src="taskpane.js"></script>
+</body>
+</html>
