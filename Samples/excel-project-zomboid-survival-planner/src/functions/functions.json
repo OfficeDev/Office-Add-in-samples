@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/office-js/custom-functions.schema.json",
+  "functions": [
+    {
+      "id": "BEARING",
+      "name": "BEARING",
+      "description": "Compass bearing in degrees from one tile coordinate to another.",
+      "parameters": [
+        {
+          "name": "x1",
+          "type": "number"
+        },
+        {
+          "name": "y1",
+          "type": "number"
+        },
+        {
+          "name": "x2",
+          "type": "number"
+        },
+        {
+          "name": "y2",
+          "type": "number"
+        }
+      ],
+      "result": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "SHARELINK",
+      "name": "SHARELINK",
+      "description": "Build a map hash fragment from tile coordinates.",
+      "parameters": [
+        {
+          "name": "x",
+          "type": "number"
+        },
+        {
+          "name": "y",
+          "type": "number"
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "result": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "PARSECOORD",
+      "name": "PARSECOORD",
+      "description": "Parse tile coordinates from a map hash fragment.",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "result": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "CALPERKG",
+      "name": "CALPERKG",
+      "description": "Calories per kilogram for food comparison.",
+      "parameters": [
+        {
+          "name": "calories",
+          "type": "number"
+        },
+        {
+          "name": "weightKg",
+          "type": "number"
+        }
+      ],
+      "result": {
+        "type": "number"
+      }
+    },
+    {
+      "id": "ETA",
+      "name": "ETA",
+      "description": "Estimated minutes for a tile distance by walk, run or drive.",
+      "parameters": [
+        {
+          "name": "tiles",
+          "type": "number"
+        },
+        {
+          "name": "mode",
+          "type": "string"
+        }
+      ],
+      "result": {
+        "type": "number"
+      }
+    }
+  ]
+}
