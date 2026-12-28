@@ -1,0 +1,10 @@
+{
+  "name": "excel-project-zomboid-survival-planner",
+  "version": "1.0.0",
+  "description": "Project Zomboid survival planner in an Excel task pane",
+  "scripts": {
+    "start": "npx office-addin-debugging start manifest.xml",
+    "validate": "npx office-addin-manifest validate manifest.xml"
+  },
+  "license": "MIT"
+}

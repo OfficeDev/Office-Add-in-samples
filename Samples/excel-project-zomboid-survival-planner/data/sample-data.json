@@ -1,0 +1,259 @@
+{
+  "towns": [
+    {
+      "name": "Louisville",
+      "x": 13450,
+      "y": 1450,
+      "densityBandSample": "High"
+    },
+    {
+      "name": "West Point",
+      "x": 11581,
+      "y": 6916,
+      "densityBandSample": "Medium"
+    },
+    {
+      "name": "Muldraugh",
+      "x": 10754,
+      "y": 9926,
+      "densityBandSample": "Medium"
+    },
+    {
+      "name": "Rosewood",
+      "x": 8446,
+      "y": 11556,
+      "densityBandSample": "Low"
+    },
+    {
+      "name": "Riverside",
+      "x": 6300,
+      "y": 5668,
+      "densityBandSample": "Low"
+    },
+    {
+      "name": "Brandenburg",
+      "x": 2114,
+      "y": 6000,
+      "densityBandSample": "Medium"
+    },
+    {
+      "name": "Ekron",
+      "x": 546,
+      "y": 9891,
+      "densityBandSample": "Low"
+    },
+    {
+      "name": "Irvington",
+      "x": 2498,
+      "y": 14253,
+      "densityBandSample": "Medium"
+    },
+    {
+      "name": "Valley Station",
+      "x": 13515,
+      "y": 5082,
+      "densityBandSample": "Low"
+    },
+    {
+      "name": "Echo Creek",
+      "x": 3600,
+      "y": 10925,
+      "densityBandSample": "Low"
+    },
+    {
+      "name": "March Ridge",
+      "x": 10088,
+      "y": 12696,
+      "densityBandSample": "High"
+    },
+    {
+      "name": "Fallas Lake",
+      "x": 7276,
+      "y": 8332,
+      "densityBandSample": "Medium"
+    }
+  ],
+  "items": [
+    {
+      "name": "Sledgehammer",
+      "category": "Tool",
+      "weightSample": 6.0,
+      "spawnContextsSample": "Warehouse, Garage"
+    },
+    {
+      "name": "Generator",
+      "category": "Tool",
+      "weightSample": 40.0,
+      "spawnContextsSample": "Garage, Warehouse"
+    },
+    {
+      "name": "Baseball Bat",
+      "category": "Weapon",
+      "weightSample": 2.0,
+      "spawnContextsSample": "Sporting Goods, Bedroom"
+    },
+    {
+      "name": "Axe",
+      "category": "Weapon",
+      "weightSample": 3.0,
+      "spawnContextsSample": "Garage, Fire Station"
+    },
+    {
+      "name": "Canned Beans",
+      "category": "Food",
+      "weightSample": 0.4,
+      "spawnContextsSample": "Kitchen, Grocery"
+    },
+    {
+      "name": "Water Bottle",
+      "category": "Food",
+      "weightSample": 1.0,
+      "spawnContextsSample": "Kitchen, Grocery"
+    },
+    {
+      "name": "Bandage",
+      "category": "Medical",
+      "weightSample": 0.1,
+      "spawnContextsSample": "Clinic, Bathroom"
+    },
+    {
+      "name": "Antibiotics",
+      "category": "Medical",
+      "weightSample": 0.1,
+      "spawnContextsSample": "Clinic, Pharmacy"
+    },
+    {
+      "name": "Nails",
+      "category": "Material",
+      "weightSample": 0.1,
+      "spawnContextsSample": "Garage, Warehouse"
+    },
+    {
+      "name": "Plank",
+      "category": "Material",
+      "weightSample": 3.0,
+      "spawnContextsSample": "Warehouse, Construction"
+    },
+    {
+      "name": "Hammer",
+      "category": "Tool",
+      "weightSample": 1.0,
+      "spawnContextsSample": "Garage, Tool Store"
+    },
+    {
+      "name": "Saw",
+      "category": "Tool",
+      "weightSample": 1.2,
+      "spawnContextsSample": "Garage, Warehouse"
+    },
+    {
+      "name": "Backpack",
+      "category": "Bag",
+      "weightSample": 1.5,
+      "spawnContextsSample": "School, Bedroom"
+    },
+    {
+      "name": "Flashlight",
+      "category": "Tool",
+      "weightSample": 0.5,
+      "spawnContextsSample": "Garage, Bedroom"
+    },
+    {
+      "name": "Battery",
+      "category": "Electronics",
+      "weightSample": 0.2,
+      "spawnContextsSample": "Electronics, Garage"
+    },
+    {
+      "name": "Gas Can",
+      "category": "Fuel",
+      "weightSample": 2.0,
+      "spawnContextsSample": "Gas Station, Garage"
+    },
+    {
+      "name": "Shotgun Shells",
+      "category": "Ammo",
+      "weightSample": 0.3,
+      "spawnContextsSample": "Gun Store, Police Station"
+    },
+    {
+      "name": "Pistol",
+      "category": "Weapon",
+      "weightSample": 1.2,
+      "spawnContextsSample": "Police Station, Gun Store"
+    },
+    {
+      "name": "Crowbar",
+      "category": "Tool",
+      "weightSample": 2.0,
+      "spawnContextsSample": "Garage, Warehouse"
+    },
+    {
+      "name": "Duct Tape",
+      "category": "Material",
+      "weightSample": 0.2,
+      "spawnContextsSample": "Garage, Hardware"
+    },
+    {
+      "name": "Screwdriver",
+      "category": "Tool",
+      "weightSample": 0.4,
+      "spawnContextsSample": "Garage, Electronics"
+    },
+    {
+      "name": "Wrench",
+      "category": "Tool",
+      "weightSample": 0.8,
+      "spawnContextsSample": "Garage, Auto Shop"
+    },
+    {
+      "name": "Canned Soup",
+      "category": "Food",
+      "weightSample": 0.4,
+      "spawnContextsSample": "Kitchen, Grocery"
+    },
+    {
+      "name": "Chocolate",
+      "category": "Food",
+      "weightSample": 0.1,
+      "spawnContextsSample": "Grocery, Gas Station"
+    },
+    {
+      "name": "Painkillers",
+      "category": "Medical",
+      "weightSample": 0.1,
+      "spawnContextsSample": "Clinic, Bathroom"
+    },
+    {
+      "name": "Tent Kit",
+      "category": "Survival",
+      "weightSample": 3.0,
+      "spawnContextsSample": "Camping, Warehouse"
+    },
+    {
+      "name": "Fishing Rod",
+      "category": "Survival",
+      "weightSample": 1.0,
+      "spawnContextsSample": "Fishing Store, Garage"
+    },
+    {
+      "name": "Seed Packet",
+      "category": "Farming",
+      "weightSample": 0.1,
+      "spawnContextsSample": "Garden Store, Shed"
+    },
+    {
+      "name": "Watering Can",
+      "category": "Farming",
+      "weightSample": 1.0,
+      "spawnContextsSample": "Garden Store, Shed"
+    },
+    {
+      "name": "Car Battery",
+      "category": "Vehicle",
+      "weightSample": 15.0,
+      "spawnContextsSample": "Auto Shop, Garage"
+    }
+  ],
+  "note": "Sample dataset for demonstration. Town coordinates verified 2026-12-24. Density bands, weights and spawn contexts are labelled sample values, not a live game feed."
+}
